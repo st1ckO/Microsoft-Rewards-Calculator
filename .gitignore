@@ -1,0 +1,27 @@
+# Maven build output
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+# Optional: ignore wrapper jar if teammates use their own Maven install
+# .mvn/wrapper/maven-wrapper.jar
+
+# Java compiled files & logs
+*.class
+*.jar
+*.war
+*.ear
+*.log
+hs_err_pid*
+
+# VS Code
+.vscode/
+
+# Operating System files
+.DS_Store
+Thumbs.db
