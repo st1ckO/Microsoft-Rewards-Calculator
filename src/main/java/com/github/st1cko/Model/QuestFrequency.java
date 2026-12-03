@@ -1,4 +1,4 @@
-package com.github.st1cko.Model;
+package com.github.st1cko.model;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;

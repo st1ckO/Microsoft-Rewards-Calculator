@@ -1,4 +1,4 @@
-package com.github.st1cko.Model;
+package com.github.st1cko.model;
 
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.ObjectProperty;
@@ -13,18 +13,42 @@ public class Quest {
     private final StringProperty title = new SimpleStringProperty();
     private final ObjectProperty<QuestFrequency> frequency = new SimpleObjectProperty<>();
     private final IntegerProperty pointsPerClaim = new SimpleIntegerProperty();
-    private final IntegerProperty daysNeededToComplete = new SimpleIntegerProperty();
     private final BooleanProperty isClaimedDaily = new SimpleBooleanProperty();
-    private final BooleanProperty isClaimed = new SimpleBooleanProperty();  // Can be used as isTodayClaimed for weekly reset with daily claim.
-    private final IntegerProperty daysClaimed = new SimpleIntegerProperty(0);
 
-    public Quest(String title, QuestFrequency frequency, int pointsPerClaim, int daysNeededToComplete, boolean isClaimedDaily, boolean isClaimed) {
+    //! Should only be 0 or true for weeklyQuestClaimedDaily
+    private final IntegerProperty daysNeededToComplete = new SimpleIntegerProperty(); 
+    private final BooleanProperty isClaimed = new SimpleBooleanProperty();  
+    private final IntegerProperty daysClaimed = new SimpleIntegerProperty(); 
+
+    public Quest(String title, QuestFrequency frequency, int pointsPerClaim, boolean isClaimedDaily, int daysNeededToComplete, boolean isClaimed, int daysClaimed) {
         setTitle(title);
         setFrequency(frequency);
         setPointsPerClaim(pointsPerClaim);
-        setDaysNeededToComplete(daysNeededToComplete);
         setIsClaimedDaily(isClaimedDaily);
+        setDaysNeededToComplete(daysNeededToComplete);
         setIsClaimed(isClaimed);
+        setDaysClaimed(daysClaimed);
+    }
+
+    // TODO: Should probably show the assumptions in a hoverable information component.
+    // Assumes that today is considered as done
+    public static Quest oneTimeQuest(String title, int pointsPerClaim, int daysNeededToComplete, boolean isClaimed, int daysDone) {
+        return new Quest(title, QuestFrequency.ONE_TIME, pointsPerClaim, false, daysNeededToComplete, isClaimed, daysDone);
+    }
+
+    // Assumes that today is considered as done. The 15 point quest (total of 30) every week is counted here. RESETS EVERY MONDAY
+    public static Quest weeklyQuestClaimedOnce(String title, int pointsPerClaim, int daysNeededToComplete, boolean isClaimed, int daysDone) {
+        return new Quest(title, QuestFrequency.WEEKLY, pointsPerClaim, false, daysNeededToComplete, isClaimed, daysDone);
+    }
+
+    // For something like the 5 point quests daily, it is assumed that the past days were already claimed. 
+    public static Quest weeklyQuestClaimedDaily(String title, int pointsPerClaim) {
+        return new Quest(title, QuestFrequency.WEEKLY, pointsPerClaim, true, 0, true, 0);
+    }
+
+    // Assumes that today is considered as done
+    public static Quest montlhyQuest(String title, int pointsPerClaim, int daysNeededToComplete, boolean isClaimed, int daysDone) {
+        return new Quest(title, QuestFrequency.MONTHLY, pointsPerClaim, false, daysNeededToComplete, isClaimed, daysDone);
     }
 
     // Setters
@@ -52,7 +76,6 @@ public class Quest {
         this.isClaimed.set(isClaimed);
     }
 
-    // TODO: For UI, make sure that a "ClaimedDaily" object set the days claimed and it's validated (7 days max).
     public void setDaysClaimed(int days) {
         this.daysClaimed.set(days);
     }
