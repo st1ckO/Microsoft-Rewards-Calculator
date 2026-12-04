@@ -28,6 +28,7 @@ public class SimulationService {
         TreeNode root = new TreeNode("root", 0, new ArrayList<>());
         int accumulatedPoints = user.getCurrentPoints();
         LocalDate currentDate = LocalDate.now().plusDays(1);
+        int stampCount = user.getStampCount();
 
         // Progress tracker for each trackable point source
         Map<Trackable, Integer> progress = new HashMap<>();
@@ -84,10 +85,21 @@ public class SimulationService {
                         int index = progress.get(source);
                         streak.add(new TreeNode(source.getTitle(), source.getPoints(index)));
                         progress.put(source, (index + 1) % 7);
+
+                        // Every 7th day claim
+                        if (index == 6) {
+                            stampCount++;
+                        }
                     }
 
                     if (!streak.isEmpty()) {
                         day.add(streak);
+                    }
+
+                    // 12 Stamp Bonus
+                    if (stampCount >= 12) {
+                        day.add(new TreeNode("Stamp Bonus", 1000));
+                        stampCount %= 12;
                     }
                     
                     TreeNode quest = new TreeNode("Quest", 0, new ArrayList<>());
