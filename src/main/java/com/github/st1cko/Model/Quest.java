@@ -9,21 +9,21 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 
-public class Quest {
+public class Quest implements Trackable {
     private final StringProperty title = new SimpleStringProperty();
     private final ObjectProperty<QuestFrequency> frequency = new SimpleObjectProperty<>();
-    private final IntegerProperty pointsPerClaim = new SimpleIntegerProperty();
+    private final IntegerProperty points = new SimpleIntegerProperty();
     private final BooleanProperty isClaimedDaily = new SimpleBooleanProperty();
 
     //! Should only be 0 or true for weeklyQuestClaimedDaily
-    private final IntegerProperty daysNeededToComplete = new SimpleIntegerProperty(); 
+    private final IntegerProperty daysNeededToComplete = new SimpleIntegerProperty(); //! Must inform user that this should be total and not remaining days.
     private final BooleanProperty isClaimed = new SimpleBooleanProperty();  
     private final IntegerProperty daysClaimed = new SimpleIntegerProperty(); 
 
-    public Quest(String title, QuestFrequency frequency, int pointsPerClaim, boolean isClaimedDaily, int daysNeededToComplete, boolean isClaimed, int daysClaimed) {
+    public Quest(String title, QuestFrequency frequency, int points, boolean isClaimedDaily, int daysNeededToComplete, boolean isClaimed, int daysClaimed) {
         setTitle(title);
         setFrequency(frequency);
-        setPointsPerClaim(pointsPerClaim);
+        setpoints(points);
         setIsClaimedDaily(isClaimedDaily);
         setDaysNeededToComplete(daysNeededToComplete);
         setIsClaimed(isClaimed);
@@ -32,23 +32,23 @@ public class Quest {
 
     // TODO: Should probably show the assumptions in a hoverable information component.
     // Assumes that today is considered as done
-    public static Quest oneTimeQuest(String title, int pointsPerClaim, int daysNeededToComplete, boolean isClaimed, int daysDone) {
-        return new Quest(title, QuestFrequency.ONE_TIME, pointsPerClaim, false, daysNeededToComplete, isClaimed, daysDone);
+    public static Quest oneTimeQuest(String title, int points, int daysNeededToComplete, boolean isClaimed, int daysDone) {
+        return new Quest(title, QuestFrequency.ONE_TIME, points, false, daysNeededToComplete, isClaimed, daysDone);
     }
 
     // Assumes that today is considered as done. The 15 point quest (total of 30) every week is counted here. RESETS EVERY MONDAY
-    public static Quest weeklyQuestClaimedOnce(String title, int pointsPerClaim, int daysNeededToComplete, boolean isClaimed, int daysDone) {
-        return new Quest(title, QuestFrequency.WEEKLY, pointsPerClaim, false, daysNeededToComplete, isClaimed, daysDone);
+    public static Quest weeklyQuestClaimedOnce(String title, int points, int daysNeededToComplete, boolean isClaimed, int daysDone) {
+        return new Quest(title, QuestFrequency.WEEKLY, points, false, daysNeededToComplete, isClaimed, daysDone);
     }
 
     // For something like the 5 point quests daily, it is assumed that the past days were already claimed. 
-    public static Quest weeklyQuestClaimedDaily(String title, int pointsPerClaim) {
-        return new Quest(title, QuestFrequency.WEEKLY, pointsPerClaim, true, 0, true, 0);
+    public static Quest weeklyQuestClaimedDaily(String title, int points) {
+        return new Quest(title, QuestFrequency.WEEKLY, points, true, 0, true, 0);
     }
 
     // Assumes that today is considered as done
-    public static Quest montlhyQuest(String title, int pointsPerClaim, int daysNeededToComplete, boolean isClaimed, int daysDone) {
-        return new Quest(title, QuestFrequency.MONTHLY, pointsPerClaim, false, daysNeededToComplete, isClaimed, daysDone);
+    public static Quest montlhyQuest(String title, int points, int daysNeededToComplete, boolean isClaimed, int daysDone) {
+        return new Quest(title, QuestFrequency.MONTHLY, points, false, daysNeededToComplete, isClaimed, daysDone);
     }
 
     // Setters
@@ -60,8 +60,8 @@ public class Quest {
         this.frequency.set(frequency);
     }
 
-    public void setPointsPerClaim(int points) {
-        this.pointsPerClaim.set(points);
+    public void setpoints(int points) {
+        this.points.set(points);
     }
 
     public void setDaysNeededToComplete(int days) {
@@ -97,12 +97,13 @@ public class Quest {
         return frequency;
     }
 
-    public int getPointsPerClaim() {
-        return pointsPerClaim.get();
+    @Override 
+    public int getPoints() {
+        return points.get();
     }
 
-    public IntegerProperty pointsPerClaimProperty() {
-        return pointsPerClaim;
+    public IntegerProperty pointsProperty() {
+        return points;
     }
 
     public int getDaysNeededToComplete() {
@@ -129,6 +130,7 @@ public class Quest {
         return isClaimed;
     }
 
+    @Override 
     public int getDaysClaimed() {
         return daysClaimed.get();
     }

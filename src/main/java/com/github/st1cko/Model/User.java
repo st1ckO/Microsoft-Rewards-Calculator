@@ -1,5 +1,8 @@
 package com.github.st1cko.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.collections.FXCollections;
@@ -11,7 +14,7 @@ public class User {
     private final ObservableList<Quest> quests = FXCollections.observableArrayList();
     private final ObservableList<MonthlyBonus> monthlyBonuses = FXCollections.observableArrayList();
     private final IntegerProperty currentPoints = new SimpleIntegerProperty();
-    private final ObservableList<TreeNode> calculationHistory = FXCollections.observableArrayList();
+    private final ObservableList<History> calculationHistory = FXCollections.observableArrayList();
 
     // Setters
     public void setStampCount(int count) {
@@ -34,8 +37,8 @@ public class User {
         currentPoints.set(points);
     }
 
-    public void addHistory(TreeNode root) {
-        calculationHistory.add(root);
+    public void addHistory(History history) {
+        calculationHistory.add(history);
     }
 
     // Getters
@@ -67,7 +70,15 @@ public class User {
         return currentPoints;
     }
 
-    public ObservableList<TreeNode> getCalculationHistory() {
+    public ObservableList<History> getCalculationHistory() {
         return calculationHistory;
+    }
+
+    public List<Trackable> getTrackables() {
+        List<Trackable> sources = new ArrayList<>();
+        sources.addAll(streaks);
+        sources.addAll(quests);
+
+        return sources;
     }
 }
