@@ -5,7 +5,7 @@ import java.util.List;
 public class TreeNode {
     private String displayText;
     private int points;
-    private List<TreeNode> children;
+    private final List<TreeNode> children;
 
     public TreeNode(String displayText, int points, List<TreeNode> children) {
         this.displayText = displayText;

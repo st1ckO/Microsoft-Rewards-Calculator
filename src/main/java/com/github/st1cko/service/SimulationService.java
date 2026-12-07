@@ -11,28 +11,29 @@ import com.github.st1cko.model.History;
 import com.github.st1cko.model.MonthlyBonus;
 import com.github.st1cko.model.Quest;
 import com.github.st1cko.model.QuestFrequency;
-import com.github.st1cko.model.Trackable;
+import com.github.st1cko.model.PointSource;
 import com.github.st1cko.model.Streak;
 import com.github.st1cko.model.TreeNode;
 import com.github.st1cko.model.User;
 
 //! Assumes that all points and progress are done for the day so the calculation starts the next day
 public class SimulationService {
-    private User user;
+    private final User user;
 
     public SimulationService(User user) {
         this.user = user;
     }
 
-    public void simulateToReachTarget(int targetPoints) {
+    public void simulateToReachTarget() {
         TreeNode root = new TreeNode("root", 0, new ArrayList<>());
         int accumulatedPoints = user.getCurrentPoints();
+        int targetPoints = user.getTargetPoints();
         LocalDate currentDate = LocalDate.now().plusDays(1);
         int stampCount = user.getStampCount();
 
         // Progress tracker for each trackable point source
-        Map<Trackable, Integer> progress = new HashMap<>();
-        for (Trackable source : user.getTrackables()) {
+        Map<PointSource, Integer> progress = new HashMap<>();
+        for (PointSource source : user.getTrackables()) {
             if (source.getClass() == Streak.class) {
                 progress.put(source, source.getDaysClaimed());
             }
@@ -144,11 +145,11 @@ public class SimulationService {
             resetProgress(progress, QuestFrequency.MONTHLY);
         }
 
-        History history = new History(root, LocalDateTime.now(), user.getCurrentPoints(), targetPoints, root.getPoints());
+        History history = new History(root, LocalDateTime.now(), user.getCurrentPoints(), targetPoints, root.getPoints(), currentDate.minusDays(1));
         user.addHistory(history);
     }
 
-    private boolean simulateQuest(Map<Trackable, Integer> progress, TreeNode quest, QuestFrequency frequency, boolean isNewWeek, boolean isNewMonth) {
+    private boolean simulateQuest(Map<PointSource, Integer> progress, TreeNode quest, QuestFrequency frequency, boolean isNewWeek, boolean isNewMonth) {
         boolean isQuestDone = true;
 
         for (Quest source : user.getQuests()) {
@@ -173,8 +174,8 @@ public class SimulationService {
         return isQuestDone;
     }
 
-    private void resetProgress(Map<Trackable, Integer> progress, QuestFrequency frequency) {
-        for (Trackable source : progress.keySet()) {
+    private void resetProgress(Map<PointSource, Integer> progress, QuestFrequency frequency) {
+        for (PointSource source : progress.keySet()) {
             if (source instanceof Quest quest && quest.getFrequency() == frequency) {
                 progress.put(source, 0);
             }

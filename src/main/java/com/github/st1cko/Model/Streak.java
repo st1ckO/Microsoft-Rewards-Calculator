@@ -9,7 +9,7 @@ import javafx.beans.property.StringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-public class Streak implements Trackable {
+public class Streak implements PointSource {
     private final StringProperty title = new SimpleStringProperty();
     private final ObservableList<Integer> points = FXCollections.observableArrayList();
     private final IntegerProperty daysClaimed = new SimpleIntegerProperty(); //! Must be at least one since we assume that today is already claimed

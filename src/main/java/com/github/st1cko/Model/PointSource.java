@@ -1,6 +1,6 @@
 package com.github.st1cko.model;
 
-public interface Trackable {
+public interface PointSource {
     int getPoints();
 
     //** Uses getPoints() when called on Non-Streak(Quest) objects.*/
@@ -8,5 +8,7 @@ public interface Trackable {
         return getPoints();
     }
 
-    int getDaysClaimed();
+    default int getDaysClaimed() {
+        return 1;
+    }
 }

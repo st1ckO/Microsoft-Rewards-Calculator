@@ -9,11 +9,12 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 public class User {
-    private final IntegerProperty stampCountBonus = new SimpleIntegerProperty();
+    private final IntegerProperty stampCountBonus = new SimpleIntegerProperty(0);
     private final ObservableList<Streak> streaks = FXCollections.observableArrayList();
     private final ObservableList<Quest> quests = FXCollections.observableArrayList();
     private final ObservableList<MonthlyBonus> monthlyBonuses = FXCollections.observableArrayList();
-    private final IntegerProperty currentPoints = new SimpleIntegerProperty();
+    private final IntegerProperty currentPoints = new SimpleIntegerProperty(0);
+    private final IntegerProperty targetPoints = new SimpleIntegerProperty(0);
     private final ObservableList<History> calculationHistory = FXCollections.observableArrayList();
 
     // Setters
@@ -35,6 +36,10 @@ public class User {
 
     public void setCurrentPoints(int points) {
         currentPoints.set(points);
+    }
+
+    public void setTargetPoints(int points) {
+        targetPoints.set(points);
     }
 
     public void addHistory(History history) {
@@ -70,12 +75,20 @@ public class User {
         return currentPoints;
     }
 
+    public int getTargetPoints() {
+        return targetPoints.get();
+    }
+
+    public IntegerProperty targetPointsProperty() {
+        return targetPoints;
+    }
+
     public ObservableList<History> getCalculationHistory() {
         return calculationHistory;
     }
 
-    public List<Trackable> getTrackables() {
-        List<Trackable> sources = new ArrayList<>();
+    public List<PointSource> getTrackables() {
+        List<PointSource> sources = new ArrayList<>();
         sources.addAll(streaks);
         sources.addAll(quests);
 

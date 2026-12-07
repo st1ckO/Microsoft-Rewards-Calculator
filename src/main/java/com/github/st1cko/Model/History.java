@@ -1,20 +1,23 @@
 package com.github.st1cko.model;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class History {
-    private TreeNode root;
-    private LocalDateTime createdAt;
-    private int startingPoints;
-    private int targetPoints;
-    private int totalPointsCalculated;
+    private final TreeNode root;
+    private final LocalDateTime createdAt;
+    private final int startingPoints;
+    private final int targetPoints;
+    private final int totalPointsCalculated;
+    private final LocalDate targetReachedDate;
 
-    public History(TreeNode root, LocalDateTime createdAt, int startingPoints, int targetPoints, int totalPointsCalculated) {
+    public History(TreeNode root, LocalDateTime createdAt, int startingPoints, int targetPoints, int totalPointsCalculated, LocalDate targetReachedDate) {
         this.root = root;
         this.createdAt = createdAt;
         this.startingPoints = startingPoints;
         this.targetPoints = targetPoints;
         this.totalPointsCalculated = totalPointsCalculated;
+        this.targetReachedDate = targetReachedDate;
     }
 
     public TreeNode getRoot() {
@@ -35,5 +38,9 @@ public class History {
 
     public int getTotalPointsCalculated() {
         return totalPointsCalculated;
+    }
+
+    public LocalDate getTargetReachedDate() {
+        return targetReachedDate;
     }
 }

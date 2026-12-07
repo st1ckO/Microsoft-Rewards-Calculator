@@ -9,7 +9,7 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 
-public class Quest implements Trackable {
+public class Quest implements PointSource {
     private final StringProperty title = new SimpleStringProperty();
     private final ObjectProperty<QuestFrequency> frequency = new SimpleObjectProperty<>();
     private final IntegerProperty points = new SimpleIntegerProperty();
@@ -42,8 +42,8 @@ public class Quest implements Trackable {
     }
 
     // For something like the 5 point quests daily, it is assumed that the past days were already claimed. 
-    public static Quest weeklyQuestClaimedDaily(String title, int points) {
-        return new Quest(title, QuestFrequency.WEEKLY, points, true, 0, true, 0);
+    public static Quest weeklyQuestClaimedDaily(String title, int points, int daysClaimed) {
+        return new Quest(title, QuestFrequency.WEEKLY, points, true, 7, true, daysClaimed);
     }
 
     // Assumes that today is considered as done
