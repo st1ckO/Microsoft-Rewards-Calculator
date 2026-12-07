@@ -7,7 +7,7 @@ import javafx.beans.property.StringProperty;
 
 //! Assumes that it's already claimed if date is past first of the month.
 // TODO: Show the assumption in a hoverable.
-public class MonthlyBonus implements PointSource{
+public class MonthlyBonus implements PointSource {
     private final StringProperty title = new SimpleStringProperty();
     private final IntegerProperty points = new SimpleIntegerProperty(); 
 
@@ -24,6 +24,7 @@ public class MonthlyBonus implements PointSource{
         this.points.set(points);
     }
 
+    @Override 
     public String getTitle() {
         return title.get();
     }

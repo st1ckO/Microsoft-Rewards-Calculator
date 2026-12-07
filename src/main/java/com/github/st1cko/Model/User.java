@@ -94,4 +94,21 @@ public class User {
 
         return sources;
     }
+
+    // Deletion
+    public void deleteStreak(Streak streak) {
+        streaks.remove(streak);
+    }
+
+    public void deleteQuest(Quest quest) {
+        quests.remove(quest);
+    }
+
+    public void deleteMonthlyBonus(MonthlyBonus bonus) {
+        monthlyBonuses.remove(bonus);
+    }
+
+    public void deleteHistory(History history) {
+        calculationHistory.remove(history);
+    }
 }

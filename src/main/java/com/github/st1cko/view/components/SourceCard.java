@@ -12,13 +12,9 @@ import javafx.scene.layout.VBox;
 
 public class SourceCard extends VBox {
     private final PointSource source;
-    private final Consumer<PointSource> deleteAction;
-    private final Consumer<PointSource> editAction;
 
-    public SourceCard(PointSource source, Consumer<PointSource> deleteAction, Consumer<PointSource> editAction) {
+    public SourceCard(PointSource source) {
         this.source = source;
-        this.deleteAction = deleteAction;
-        this.editAction = editAction;
     }
 
     public Parent getCard() {
@@ -30,13 +26,13 @@ public class SourceCard extends VBox {
         } else if (source instanceof Quest) {
             QuestCard card = new QuestCard((Quest) source);
             getChildren().add(card.getCard());
-        } else {
+        } else if (source instanceof MonthlyBonus) {
             MonthlyBonusCard card = new MonthlyBonusCard((MonthlyBonus) source);
             getChildren().add(card.getCard());
         }
 
         // Buttons
-        getChildren().add(CardButtons.getButtons(source, deleteAction, editAction));
+        getChildren().add(CardButtons.getButtons(source));
         return this;
     }
 

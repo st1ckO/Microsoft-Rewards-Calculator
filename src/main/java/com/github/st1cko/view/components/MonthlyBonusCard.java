@@ -1,11 +1,6 @@
 package com.github.st1cko.view.components;
 
-import java.util.function.Consumer;
-
-import com.github.st1cko.controller.HomeController;
 import com.github.st1cko.model.MonthlyBonus;
-import com.github.st1cko.model.PointSource;
-import com.github.st1cko.model.Streak;
 
 import javafx.beans.binding.Bindings;
 import javafx.scene.Parent;

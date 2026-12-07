@@ -81,6 +81,7 @@ public class Quest implements PointSource {
     }
 
     // Getters
+    @Override 
     public String getTitle() {
         return title.get();
     }

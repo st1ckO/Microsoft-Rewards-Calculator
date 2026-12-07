@@ -1,6 +1,5 @@
 package com.github.st1cko.view.components;
 
-import com.github.st1cko.controller.HomeController;
 import com.github.st1cko.model.Quest;
 import com.github.st1cko.model.QuestFrequency;
 

@@ -34,6 +34,7 @@ public class Streak implements PointSource {
     }
 
     // Getters
+    @Override 
     public String getTitle() {
         return title.get();
     }

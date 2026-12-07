@@ -3,6 +3,7 @@ package com.github.st1cko.view.components;
 import java.util.function.Consumer;
 
 import com.github.st1cko.model.PointSource;
+import com.github.st1cko.view.event.CardActionEvent;
 
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
@@ -12,7 +13,7 @@ import javafx.scene.layout.Region;
 import javafx.scene.shape.SVGPath;
 
 public class CardButtons {
-    public static Parent getButtons(PointSource source, Consumer<PointSource> showDeleteConfirmation, Consumer<PointSource> showEditForm) {
+    public static Parent getButtons(PointSource source) {
         // Delete button
         SVGPath trashIcon = new SVGPath();
         trashIcon.setContent("M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z M19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z");
@@ -32,14 +33,15 @@ public class CardButtons {
         editBtn.setGraphicTextGap(3);
         editBtn.getStyleClass().add("btn-card-action");
 
-        deleteBtn.setOnAction(e -> showDeleteConfirmation.accept(source));
-        editBtn.setOnAction(e -> showEditForm.accept(source));
-
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
         
         HBox container = new HBox();
         container.getChildren().addAll(spacer, deleteBtn, editBtn);
+
+        deleteBtn.setOnAction(e -> container.fireEvent(new CardActionEvent(CardActionEvent.DELETE, source)));
+        editBtn.setOnAction(e -> container.fireEvent(new CardActionEvent(CardActionEvent.EDIT, source)));
+
         return container;
     }
 }
