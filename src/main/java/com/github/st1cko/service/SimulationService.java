@@ -154,9 +154,10 @@ public class SimulationService {
 
         for (Quest source : user.getQuests()) {
             if (source.getFrequency() == frequency && !source.isClaimedDaily()) {
+                // If quest is claimed on the first week/month then skip progressing it until new week/month
                 if ((frequency == QuestFrequency.WEEKLY && !isNewWeek ||
                     frequency == QuestFrequency.MONTHLY && !isNewMonth) &&
-                    source.isClaimed()) {
+                    (source.getDaysClaimed() == source.getDaysNeededToComplete())) {
                     continue;
                 }
 

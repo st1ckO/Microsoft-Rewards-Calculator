@@ -17,38 +17,35 @@ public class Quest implements PointSource {
 
     //! Should only be 0 or true for weeklyQuestClaimedDaily
     private final IntegerProperty daysNeededToComplete = new SimpleIntegerProperty(); //! Must inform user that this should be total and not remaining days.
-    private final BooleanProperty isClaimed = new SimpleBooleanProperty();  
     private final IntegerProperty daysClaimed = new SimpleIntegerProperty(); 
 
-    public Quest(String title, QuestFrequency frequency, int points, boolean isClaimedDaily, int daysNeededToComplete, boolean isClaimed, int daysClaimed) {
+    public Quest(String title, QuestFrequency frequency, int points, boolean isClaimedDaily, int daysNeededToComplete, int daysClaimed) {
         setTitle(title);
         setFrequency(frequency);
-        setpoints(points);
+        setPoints(points);
         setIsClaimedDaily(isClaimedDaily);
         setDaysNeededToComplete(daysNeededToComplete);
-        setIsClaimed(isClaimed);
         setDaysClaimed(daysClaimed);
     }
 
-    // TODO: Should probably show the assumptions in a hoverable information component.
     // Assumes that today is considered as done
-    public static Quest oneTimeQuest(String title, int points, int daysNeededToComplete, boolean isClaimed, int daysDone) {
-        return new Quest(title, QuestFrequency.ONE_TIME, points, false, daysNeededToComplete, isClaimed, daysDone);
+    public static Quest oneTimeQuest(String title, int points, int daysNeededToComplete, int daysDone) {
+        return new Quest(title, QuestFrequency.ONE_TIME, points, false, daysNeededToComplete, daysDone);
     }
 
     // Assumes that today is considered as done. The 15 point quest (total of 30) every week is counted here. RESETS EVERY MONDAY
-    public static Quest weeklyQuestClaimedOnce(String title, int points, int daysNeededToComplete, boolean isClaimed, int daysDone) {
-        return new Quest(title, QuestFrequency.WEEKLY, points, false, daysNeededToComplete, isClaimed, daysDone);
+    public static Quest weeklyQuestClaimedOnce(String title, int points, int daysNeededToComplete, int daysDone) {
+        return new Quest(title, QuestFrequency.WEEKLY, points, false, daysNeededToComplete, daysDone);
     }
 
     // For something like the 5 point quests daily, it is assumed that the past days were already claimed. 
     public static Quest weeklyQuestClaimedDaily(String title, int points, int daysClaimed) {
-        return new Quest(title, QuestFrequency.WEEKLY, points, true, 7, true, daysClaimed);
+        return new Quest(title, QuestFrequency.WEEKLY, points, true, 7, daysClaimed);
     }
 
     // Assumes that today is considered as done
-    public static Quest montlhyQuest(String title, int points, int daysNeededToComplete, boolean isClaimed, int daysDone) {
-        return new Quest(title, QuestFrequency.MONTHLY, points, false, daysNeededToComplete, isClaimed, daysDone);
+    public static Quest montlhyQuest(String title, int points, int daysNeededToComplete, int daysDone) {
+        return new Quest(title, QuestFrequency.MONTHLY, points, false, daysNeededToComplete, daysDone);
     }
 
     // Setters
@@ -60,7 +57,7 @@ public class Quest implements PointSource {
         this.frequency.set(frequency);
     }
 
-    public void setpoints(int points) {
+    public void setPoints(int points) {
         this.points.set(points);
     }
 
@@ -70,10 +67,6 @@ public class Quest implements PointSource {
 
     public void setIsClaimedDaily(boolean isClaimedDaily) {
         this.isClaimedDaily.set(isClaimedDaily);
-    }
-
-    public void setIsClaimed(boolean isClaimed) {
-        this.isClaimed.set(isClaimed);
     }
 
     public void setDaysClaimed(int days) {
@@ -121,14 +114,6 @@ public class Quest implements PointSource {
 
     public BooleanProperty isClaimedDailyProperty() {
         return isClaimedDaily;
-    }
-
-    public boolean isClaimed() {
-        return isClaimed.get();
-    }
-
-    public BooleanProperty isClaimedProperty() {
-        return isClaimed;
     }
 
     @Override 

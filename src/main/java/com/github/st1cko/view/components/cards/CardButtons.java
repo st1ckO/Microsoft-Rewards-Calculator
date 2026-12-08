@@ -1,19 +1,23 @@
-package com.github.st1cko.view.components;
-
-import java.util.function.Consumer;
+package com.github.st1cko.view.components.cards;
 
 import com.github.st1cko.model.PointSource;
-import com.github.st1cko.view.event.CardActionEvent;
+import com.github.st1cko.util.ButtonActionEvent;
+import com.github.st1cko.util.UiUtils;
+import com.github.st1cko.view.components.helpers.Spacer;
 
-import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
 import javafx.scene.shape.SVGPath;
 
-public class CardButtons {
-    public static Parent getButtons(PointSource source) {
+public class CardButtons extends HBox {
+    private PointSource source;
+
+    public CardButtons(PointSource source) {
+        this.source = source;
+        init();
+    }
+
+    private void init() {
         // Delete button
         SVGPath trashIcon = new SVGPath();
         trashIcon.setContent("M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z M19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z");
@@ -32,16 +36,10 @@ public class CardButtons {
         editBtn.setGraphic(editIcon);
         editBtn.setGraphicTextGap(3);
         editBtn.getStyleClass().add("btn-card-action");
-
-        Region spacer = new Region();
-        HBox.setHgrow(spacer, Priority.ALWAYS);
         
-        HBox container = new HBox();
-        container.getChildren().addAll(spacer, deleteBtn, editBtn);
+        UiUtils.setDebouncedAction(deleteBtn, e -> fireEvent(new ButtonActionEvent(ButtonActionEvent.DELETE, source)));
+        UiUtils.setDebouncedAction(editBtn, e -> fireEvent(new ButtonActionEvent(ButtonActionEvent.EDIT, source)));
 
-        deleteBtn.setOnAction(e -> container.fireEvent(new CardActionEvent(CardActionEvent.DELETE, source)));
-        editBtn.setOnAction(e -> container.fireEvent(new CardActionEvent(CardActionEvent.EDIT, source)));
-
-        return container;
+        getChildren().addAll(Spacer.get(), deleteBtn, editBtn);
     }
 }

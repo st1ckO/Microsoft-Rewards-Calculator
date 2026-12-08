@@ -1,16 +1,14 @@
-package com.github.st1cko.view.components;
+package com.github.st1cko.view.components.cards;
 
 import com.github.st1cko.model.Streak;
+import com.github.st1cko.view.components.helpers.Spacer;
 
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.IntegerBinding;
 import javafx.beans.binding.ObjectBinding;
 import javafx.scene.Node;
-import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
 public class StreakCard extends VBox{
@@ -18,9 +16,10 @@ public class StreakCard extends VBox{
 
     public StreakCard(Streak streak) {
         this.streak = streak;
+        init();
     }
 
-    public Parent getCard() {
+    private void init() {
         // Title and Points
         Label title = new Label();
         Label totalPoints = new Label();
@@ -31,11 +30,7 @@ public class StreakCard extends VBox{
         title.textProperty().bind(streak.titleProperty());
         title.getStyleClass().add("title-md");
         
-        Region spacer = new Region();
-        HBox.setHgrow(spacer, Priority.ALWAYS);
-        
-        HBox header = new HBox();
-        header.getChildren().addAll(title, spacer, totalPoints);
+        HBox header = new HBox(title, Spacer.get(), totalPoints);
 
         // HBox storing each day container
         HBox cellsContainer = new HBox();
@@ -45,29 +40,39 @@ public class StreakCard extends VBox{
             cell.getStyleClass().add("streak-day-cell");
 
             final int index = i;
+
             ObjectBinding<Integer> pointsBinding = Bindings.valueAt(streak.getPointsList(), index);
 
             Label day = new Label("Day " + (index + 1));
             Label points = new Label();
 
             day.getStyleClass().add("mono-sm");
+            points.getStyleClass().add("mono-sm");
             points.textProperty().bind(pointsBinding.asString());
-
-            pointsBinding.addListener((obs) -> {
-                updateCellStyle(cell, index + 1);
-            });
 
             cell.getChildren().addAll(day, points);
             cellsContainer.getChildren().add(cell);
         }
 
+        refreshAllCellStyles(cellsContainer);
+
+        streak.daysClaimedProperty().addListener((obs, oldVal, newVal) -> {
+            refreshAllCellStyles(cellsContainer);
+        });
+
         getChildren().addAll(header, cellsContainer);
-        return this;
     }
 
     private int getTotalPoints() {
         return streak.getPointsList().stream().mapToInt(Integer::intValue).sum();
     }
+
+    private void refreshAllCellStyles(HBox cellsContainer) {
+    for (int i = 0; i < 7; i++) {
+        Node cell = cellsContainer.getChildren().get(i);
+        updateCellStyle(cell, i + 1);
+    }
+}
 
     private void updateCellStyle(Node cell, int day) {
         cell.getStyleClass().removeAll("completed", "active");

@@ -6,35 +6,48 @@ import com.github.st1cko.model.PointSource;
 import com.github.st1cko.model.Quest;
 import com.github.st1cko.model.Streak;
 import com.github.st1cko.model.User;
+import com.github.st1cko.service.SimulationService;
+import com.github.st1cko.util.ButtonActionEvent;
 import com.github.st1cko.view.HomeView;
-import com.github.st1cko.view.components.DeleteConfirmation;
-import com.github.st1cko.view.event.CardActionEvent;
+import com.github.st1cko.view.components.forms.AddDialog;
+import com.github.st1cko.view.components.forms.EditDialog;
+import com.github.st1cko.view.components.helpers.DeleteConfirmation;
 
 public class HomeController {
     private final User user;
     private final HomeView view;
+    private final SimulationService simulationService;
 
-    public HomeController(User user, HomeView view) {
+    public HomeController(User user, HomeView view, SimulationService simulationService) {
         this.user = user;
         this.view = view;
+        this.simulationService = simulationService;
+        attachEvents();
     }
 
-    public void bindCardEvents() {
-        view.addEventHandler(CardActionEvent.DELETE, e -> {
+    public void attachEvents() {
+        view.addEventHandler(ButtonActionEvent.DELETE, e -> {
             Object source = e.getSource();
             confirmDelete(source);
             e.consume();
         });
 
-        view.addEventHandler(CardActionEvent.EDIT, e -> {
+        view.addEventHandler(ButtonActionEvent.EDIT, e -> {
             Object source = e.getSource();
-            handleEdit(source);
+            showEditForm(source);
             e.consume();
         });
-    }
+        
+        view.addEventHandler(ButtonActionEvent.ADD, e -> {
+            showAddForm();
+            e.consume();
+        });
 
-    private void handleEdit(Object source) {
-        // show edit form
+        view.addEventHandler(ButtonActionEvent.SIMULATE, e -> {
+            simulationService.simulateToReachTarget();
+            // TODO: switch to history tab
+            e.consume();
+        });
     }
 
     private void confirmDelete(Object source) {
@@ -61,5 +74,15 @@ public class HomeController {
         } else if (source instanceof History) {
             user.deleteHistory((History) source);
         }
+    }
+
+    private void showEditForm(Object source) {
+        EditDialog dialog = new EditDialog(view.getScene().getWindow(), source);
+        dialog.show();
+    }
+
+    private void showAddForm() {
+        AddDialog dialog = new AddDialog(view.getScene().getWindow(), user);
+        dialog.show();
     }
 }

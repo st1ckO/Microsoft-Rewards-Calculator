@@ -1,4 +1,4 @@
-package com.github.st1cko.view.components;
+package com.github.st1cko.view.components.helpers;
 
 import java.util.Optional;
 

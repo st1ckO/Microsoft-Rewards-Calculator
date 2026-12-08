@@ -14,7 +14,7 @@ public class User {
     private final ObservableList<Quest> quests = FXCollections.observableArrayList();
     private final ObservableList<MonthlyBonus> monthlyBonuses = FXCollections.observableArrayList();
     private final IntegerProperty currentPoints = new SimpleIntegerProperty(0);
-    private final IntegerProperty targetPoints = new SimpleIntegerProperty(0);
+    private final IntegerProperty targetPoints = new SimpleIntegerProperty(1);
     private final ObservableList<History> calculationHistory = FXCollections.observableArrayList();
 
     // Setters
