@@ -8,7 +8,6 @@ import java.util.Objects;
 
 import com.github.st1cko.controller.HistoryController;
 import com.github.st1cko.controller.HomeController;
-import com.github.st1cko.controller.MainController;
 import com.github.st1cko.model.User;
 import com.github.st1cko.service.SimulationService;
 import com.github.st1cko.view.HistoryView;
@@ -34,9 +33,8 @@ public class App extends Application {
         scene.getStylesheets().add(css);
 
         // Controllers
-        HomeController homeController = new HomeController(user, homeView, simulationService);
+        HomeController homeController = new HomeController(user, homeView, mainView, simulationService);
         HistoryController historyController = new HistoryController(user, historyView);
-        MainController mainController = new MainController(mainView);
 
         stage.setTitle("Bing Rewards Calculator");
         stage.setScene(scene);

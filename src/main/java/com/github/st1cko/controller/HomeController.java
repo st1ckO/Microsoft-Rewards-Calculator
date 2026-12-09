@@ -1,6 +1,8 @@
 package com.github.st1cko.controller;
 
-import com.github.st1cko.model.History;
+import java.util.ArrayList;
+import java.util.List;
+
 import com.github.st1cko.model.MonthlyBonus;
 import com.github.st1cko.model.PointSource;
 import com.github.st1cko.model.Quest;
@@ -9,18 +11,24 @@ import com.github.st1cko.model.User;
 import com.github.st1cko.service.SimulationService;
 import com.github.st1cko.util.ButtonActionEvent;
 import com.github.st1cko.view.HomeView;
+import com.github.st1cko.view.MainView;
 import com.github.st1cko.view.components.forms.AddDialog;
 import com.github.st1cko.view.components.forms.EditDialog;
 import com.github.st1cko.view.components.helpers.DeleteConfirmation;
+import com.github.st1cko.view.components.helpers.FormFields;
+
+import javafx.stage.Stage;
 
 public class HomeController {
     private final User user;
     private final HomeView view;
+    private final MainView tabView;
     private final SimulationService simulationService;
 
-    public HomeController(User user, HomeView view, SimulationService simulationService) {
+    public HomeController(User user, HomeView view, MainView tabView,SimulationService simulationService) {
         this.user = user;
         this.view = view;
+        this.tabView = tabView;
         this.simulationService = simulationService;
         attachEvents();
     }
@@ -44,8 +52,15 @@ public class HomeController {
         });
 
         view.addEventHandler(ButtonActionEvent.SIMULATE, e -> {
-            simulationService.simulateToReachTarget();
-            // TODO: switch to history tab
+            if (user.isEmpty()) {
+                List<String> feedback = new ArrayList<>();
+                feedback.add("• No point source found.");
+                FormFields.showValidationFeedback(feedback, "Warning");
+            } else {
+                simulationService.simulateToReachTarget();
+                tabView.showHistoryTab();
+            }
+            
             e.consume();
         });
     }
@@ -55,8 +70,6 @@ public class HomeController {
         
         if (source instanceof PointSource pointSource) {
             deleteConfirmed = DeleteConfirmation.show(pointSource.getTitle());
-        } else if (source instanceof History history) {
-            deleteConfirmed = DeleteConfirmation.show(history.getCreatedAt().toString().replace("T", " "));
         }
 
         if (deleteConfirmed) {
@@ -71,8 +84,6 @@ public class HomeController {
             user.deleteQuest((Quest) source);
         } else if (source instanceof MonthlyBonus) {
             user.deleteMonthlyBonus((MonthlyBonus) source);
-        } else if (source instanceof History) {
-            user.deleteHistory((History) source);
         }
     }
 

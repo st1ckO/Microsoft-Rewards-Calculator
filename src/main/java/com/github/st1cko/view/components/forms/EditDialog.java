@@ -6,8 +6,6 @@ import com.github.st1cko.model.MonthlyBonus;
 import com.github.st1cko.model.Quest;
 import com.github.st1cko.model.Streak;
 import com.github.st1cko.model.User;
-import com.github.st1cko.util.ButtonActionEvent;
-import com.github.st1cko.util.UiUtils;
 import com.github.st1cko.view.components.helpers.FormFields;
 import com.github.st1cko.view.components.helpers.Spacer;
 
@@ -31,10 +29,9 @@ public class EditDialog {
     private final VBox mainBox = new VBox(12);
     private String type = "";
 
-    private final Button deleteBtn = new Button("Delete");
     private final Button cancelBtn = new Button("Cancel");
     private final Button saveBtn = new Button("Save");
-    private final HBox footer = new HBox(10, deleteBtn, Spacer.get(), cancelBtn, saveBtn);
+    private final HBox footer = new HBox(10, Spacer.get(), cancelBtn, saveBtn);
     private final VBox formContainer = new VBox();
 
     public EditDialog(Window owner, Object model) {
@@ -60,10 +57,6 @@ public class EditDialog {
         mainBox.getChildren().addAll(formContainer, new Separator(), footer);
         root.getStyleClass().add("modal-dialog");
         root.setContent(mainBox);
-
-        // User can't have a delete button
-        deleteBtn.setVisible(!(model instanceof User));
-        deleteBtn.setManaged(!(model instanceof User));
     }
 
     private void configureForm() {
@@ -94,7 +87,7 @@ public class EditDialog {
             case MONTHLY -> "Monthly Quest";
             case WEEKLY -> quest.isClaimedDaily()
                 ? "Weekly Quest (Claimed Daily)"
-                : "Weekly Quest (Resets Every Monday";
+                : "Weekly Quest (Resets Every Monday)";
         };
     }
 
@@ -103,7 +96,7 @@ public class EditDialog {
             List<String> feedback = editForm.validateInput();
 
             if (!feedback.isEmpty()) {
-                FormFields.showInputValidationFeedback(stage, feedback);
+                FormFields.showValidationFeedback(feedback);
                 return;
             }
 
@@ -112,8 +105,6 @@ public class EditDialog {
         });
 
         cancelBtn.setOnAction(e -> close());
-
-        UiUtils.setDebouncedAction(deleteBtn, e -> root.fireEvent(new ButtonActionEvent(ButtonActionEvent.DELETE, model)));
     }
 
     public void show() {

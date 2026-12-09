@@ -35,7 +35,7 @@ public class SimulationService {
         Map<PointSource, Integer> progress = new HashMap<>();
         for (PointSource source : user.getTrackables()) {
             if (source.getClass() == Streak.class) {
-                progress.put(source, source.getDaysClaimed());
+                progress.put(source, source.getDaysClaimed() % 7);
             }
 
             // Don't add a daily claimed quest
@@ -47,7 +47,7 @@ public class SimulationService {
         }
 
         DateTimeFormatter monthFormatter = DateTimeFormatter.ofPattern("MMMM yyyy");
-        DateTimeFormatter dayFormatter = DateTimeFormatter.ofPattern("MMMM dd, YYYY");
+        DateTimeFormatter dayFormatter = DateTimeFormatter.ofPattern("MMMM dd, yyyy");
         boolean isOneTimeQuestDone = false;
         boolean isNewMonth = false;
         boolean isNewWeek = false;
@@ -63,8 +63,8 @@ public class SimulationService {
                 boolean isWeeklyQuestDone = false;
 
                 // Simulate each week
-                while (accumulatedPoints < targetPoints && currentDate.isBefore(nextWeek)) {
-                    TreeNode day = new TreeNode(currentDate.format(dayFormatter), accumulatedPoints, new ArrayList<>());
+                while (accumulatedPoints < targetPoints && currentDate.isBefore(nextWeek) && currentDate.isBefore(nextMonth)) {
+                    TreeNode day = new TreeNode(currentDate.format(dayFormatter), 0, new ArrayList<>());
 
                     // Monthly Bonus
                     if (currentDate.getDayOfMonth() == 1) {
@@ -136,8 +136,10 @@ public class SimulationService {
                     currentDate = currentDate.plusDays(1);
                 }
                 // Reset weeklies progress
-                isNewWeek = true;
-                resetProgress(progress, QuestFrequency.WEEKLY);
+                if (!currentDate.isBefore(nextWeek)) {
+                    isNewWeek = true;
+                    resetProgress(progress, QuestFrequency.WEEKLY);
+                }
             }
 
             root.add(month);
@@ -164,7 +166,7 @@ public class SimulationService {
                 int questProgress = progress.get(source) + 1;
                 progress.put(source, questProgress);
 
-                if (questProgress >= source.getDaysNeededToComplete()) {
+                if (questProgress == source.getDaysNeededToComplete()) {
                     quest.add(new TreeNode(source.getTitle(), source.getPoints()));
                 } else {
                     isQuestDone = false;

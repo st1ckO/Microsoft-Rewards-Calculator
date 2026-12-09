@@ -14,9 +14,7 @@ public class Quest implements PointSource {
     private final ObjectProperty<QuestFrequency> frequency = new SimpleObjectProperty<>();
     private final IntegerProperty points = new SimpleIntegerProperty();
     private final BooleanProperty isClaimedDaily = new SimpleBooleanProperty();
-
-    //! Should only be 0 or true for weeklyQuestClaimedDaily
-    private final IntegerProperty daysNeededToComplete = new SimpleIntegerProperty(); //! Must inform user that this should be total and not remaining days.
+    private final IntegerProperty daysNeededToComplete = new SimpleIntegerProperty(); 
     private final IntegerProperty daysClaimed = new SimpleIntegerProperty(); 
 
     public Quest(String title, QuestFrequency frequency, int points, boolean isClaimedDaily, int daysNeededToComplete, int daysClaimed) {

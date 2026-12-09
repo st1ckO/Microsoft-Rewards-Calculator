@@ -5,7 +5,6 @@ import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 
-//! Assumes that it's already claimed if date is past first of the month.
 public class MonthlyBonus implements PointSource {
     private final StringProperty title = new SimpleStringProperty();
     private final IntegerProperty points = new SimpleIntegerProperty(); 

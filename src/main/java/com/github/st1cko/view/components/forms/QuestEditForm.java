@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.github.st1cko.model.Quest;
-import com.github.st1cko.model.QuestFrequency;
 import com.github.st1cko.view.components.helpers.FormFields;
 
 import javafx.scene.Node;
@@ -20,7 +19,7 @@ public class QuestEditForm implements Form {
 
     private final int MIN = 1;
     private final int MAX_POINTS = 10000;
-    private final int MAX_DAYS = 30;
+    private final int MAX_DAYS = 7;
     private final Spinner<Integer> pointsField;
     private final Spinner<Integer> daysClaimedField;
     private final Spinner<Integer> daysNeededField;
@@ -34,17 +33,17 @@ public class QuestEditForm implements Form {
         daysClaimedField = new Spinner<>(MIN, MAX_DAYS, quest.getDaysClaimed());
         daysNeededField = new Spinner<>(MIN, MAX_DAYS, quest.getDaysNeededToComplete());
 
-        String pointsLabel = quest.getFrequency() == QuestFrequency.WEEKLY
-                && quest.isClaimedDaily()
-                ? "Points Per Day"
-                : "Points";
+        String pointsLabel = quest.isClaimedDaily() ? "Points Per Day" : "Points";
 
         root.getChildren().addAll(
                 FormFields.create("Quest Title", titleField),
                 FormFields.create(pointsLabel, pointsField),
-                FormFields.create("Days Claimed", daysClaimedField, "Assumes this quest is progressed/claimed for today."),
-                FormFields.create("Days Needed to Complete", daysNeededField)
+                FormFields.create("Days Claimed", daysClaimedField, "Assumes this quest is progressed/claimed for today.")
         );
+
+        if (!quest.isClaimedDaily()) {
+            root.getChildren().add(FormFields.create("Days Needed to Complete", daysNeededField));
+        }
     }
 
     @Override

@@ -24,7 +24,7 @@ public class MonthlyBonusCard extends VBox {
 
         Label points = new Label();
         
-        points.textProperty().bind(Bindings.format("+%d pts", bonus.pointsProperty()));
+        points.textProperty().bind(Bindings.format("+%,d pts", bonus.pointsProperty()));
 
         points.getStyleClass().add("mono-md");
         HBox header = new HBox(title, Spacer.get(), points);

@@ -26,8 +26,8 @@ public class QuestCard extends VBox {
 
         points.textProperty().bind(
             Bindings.when(quest.isClaimedDailyProperty())
-                .then(Bindings.format("+%d pts", quest.pointsProperty().multiply(7)))
-                .otherwise(Bindings.format("+%d pts", quest.pointsProperty()))
+                .then(Bindings.format("+%,d pts", quest.pointsProperty().multiply(7)))
+                .otherwise(Bindings.format("+%,d pts", quest.pointsProperty()))
         );
         
         points.getStyleClass().add("mono-md");

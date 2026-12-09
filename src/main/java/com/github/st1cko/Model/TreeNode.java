@@ -1,5 +1,6 @@
 package com.github.st1cko.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class TreeNode {
@@ -15,7 +16,7 @@ public class TreeNode {
 
     // Leaf Constructor
     public TreeNode(String displayText, int points) {
-        this(displayText, points, List.of());
+        this(displayText, points, new ArrayList<>());
     }
 
     public String getDisplayText() {

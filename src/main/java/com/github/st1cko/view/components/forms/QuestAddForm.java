@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.github.st1cko.model.Quest;
-import com.github.st1cko.model.QuestFrequency;
 import com.github.st1cko.model.User;
 import com.github.st1cko.view.components.helpers.FormFields;
 
@@ -24,7 +23,7 @@ public class QuestAddForm implements Form {
 
     private final int MIN = 1;
     private final int MAX_POINTS = 10000;
-    private final int MAX_DAYS = 30;
+    private final int MAX_DAYS = 7;
 
     private final TextField titleField = new TextField();
 
@@ -37,9 +36,9 @@ public class QuestAddForm implements Form {
 
     
     private final CheckBox isClaimedBox = new CheckBox("Claimed Daily");
-    private final Spinner<Integer> pointsField;
-    private final Spinner<Integer> daysClaimedField;
-    private final Spinner<Integer> daysNeededField;
+    private final Spinner<Integer> pointsField = new Spinner<>(MIN, MAX_POINTS, MIN);
+    private final Spinner<Integer> daysClaimedField = new Spinner<>(MIN, MAX_DAYS, MIN);
+    private final Spinner<Integer> daysNeededField = new Spinner<>(MIN, MAX_DAYS, MIN);
 
     private final Node daysClaimedBox;
     private final Node daysNeededBox;
@@ -57,10 +56,6 @@ public class QuestAddForm implements Form {
         isClaimedBox.setSelected(false);
         isClaimedBox.setVisible(false);
         isClaimedBox.setManaged(false);
-
-        pointsField = new Spinner<>(MIN, MAX_POINTS, MIN);
-        daysClaimedField = new Spinner<>(MIN, MAX_DAYS, MIN);
-        daysNeededField = new Spinner<>(MIN, MAX_DAYS, MIN);
 
         daysClaimedBox = FormFields.create("Days Claimed", daysClaimedField, "Assumes this quest is progressed/claimed for today.");
         daysNeededBox = FormFields.create("Days Needed to Complete", daysNeededField);
@@ -91,13 +86,9 @@ public class QuestAddForm implements Form {
 
         isClaimedBox.selectedProperty().addListener((obs, oldVal, newVal) -> {
             if (newVal == true) {
-                daysClaimedBox.setVisible(false);
-                daysClaimedBox.setManaged(false);
                 daysNeededBox.setVisible(false);
                 daysNeededBox.setManaged(false);
             } else {
-                daysClaimedBox.setVisible(true);
-                daysClaimedBox.setManaged(true);
                 daysNeededBox.setVisible(true);
                 daysNeededBox.setManaged(true);
             }
@@ -136,14 +127,16 @@ public class QuestAddForm implements Form {
         feedback.addAll(FormFields.validateTitle(titleField.getText()));
         feedback.addAll(FormFields.validateIntInput("Points", pointsField.getValue(), MIN, MAX_POINTS));
         feedback.addAll(FormFields.validateIntInput("Days Claimed", daysClaimedField.getValue(), MIN, MAX_DAYS));
-        feedback.addAll(FormFields.validateIntInput("Days Needed to Complete", daysNeededField.getValue(), MIN, MAX_DAYS));
-
-        feedback.addAll(FormFields.assertGreaterThanOrEqual(
-            daysNeededField.getValue(), 
-            daysClaimedField.getValue(), 
-            "Days Needed to Complete", 
-            "Days Claimed"
-        ));
+        
+        if (!isClaimedBox.isSelected()) {
+            feedback.addAll(FormFields.validateIntInput("Days Needed to Complete", daysNeededField.getValue(), MIN, MAX_DAYS));
+            feedback.addAll(FormFields.assertGreaterThanOrEqual(
+                daysNeededField.getValue(), 
+                daysClaimedField.getValue(), 
+                "Days Needed to Complete", 
+                "Days Claimed"
+            ));
+        }
 
         return feedback;
     }

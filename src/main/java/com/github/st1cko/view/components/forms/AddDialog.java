@@ -2,9 +2,6 @@ package com.github.st1cko.view.components.forms;
 
 import java.util.List;
 
-import com.github.st1cko.model.MonthlyBonus;
-import com.github.st1cko.model.Quest;
-import com.github.st1cko.model.Streak;
 import com.github.st1cko.model.User;
 import com.github.st1cko.view.components.helpers.FormFields;
 import com.github.st1cko.view.components.helpers.Spacer;
@@ -14,6 +11,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Separator;
 import javafx.scene.layout.HBox;
@@ -35,6 +33,7 @@ public class AddDialog {
     private final HBox footer = new HBox(10, Spacer.get(), cancelBtn, saveBtn);
 
     private final StackPane formContainer = new StackPane();
+    private final Label formSelectorLabel = new Label("Point Source Type");
     private final ComboBox<String> formSelector = new ComboBox<>(FXCollections.observableArrayList("Streak", "Quest", "Monthly Bonus"));
     private final StreakAddForm streakForm;
     private final QuestAddForm questForm;
@@ -64,7 +63,7 @@ public class AddDialog {
         formContainer.getChildren().setAll(selectedForm.getView());
         
         footer.setAlignment(Pos.CENTER_LEFT);
-        mainBox.getChildren().addAll(formSelector, formContainer, new Separator(), footer);
+        mainBox.getChildren().addAll(formSelectorLabel, formSelector, formContainer, new Separator(), footer);
         root.getStyleClass().add("modal-dialog");
         root.setContent(mainBox);
     }
@@ -87,7 +86,7 @@ public class AddDialog {
             List<String> feedback = selectedForm.validateInput();
             
             if (!feedback.isEmpty()) {
-                FormFields.showInputValidationFeedback(stage, feedback);
+                FormFields.showValidationFeedback(feedback);
                 return;
             }
 

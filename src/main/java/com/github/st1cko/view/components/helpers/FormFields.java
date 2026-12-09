@@ -4,17 +4,23 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.UnaryOperator;
 
+import com.github.st1cko.view.components.icons.WarningIcon;
+
 import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.Spinner;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 public class FormFields {
     public static Node create(String label, TextField field) {
@@ -69,16 +75,28 @@ public class FormFields {
         return section;
     }
 
-    public static void showInputValidationFeedback(Stage stage, List<String> feedback) {
+    public static void showValidationFeedback(List<String> feedback, String title) {
         // TODO: Apply CSS
         Alert alert = new Alert(AlertType.WARNING);
-        alert.setTitle("Warning");
-        alert.setTitle("Invalid Input");
+        alert.setHeaderText(title);
         alert.setContentText(String.join("\n", feedback));
 
-        alert.initOwner(stage);
-        alert.initModality(Modality.WINDOW_MODAL);
+        DialogPane dialogPane = alert.getDialogPane();
+        dialogPane.getStylesheets().add(
+            DeleteConfirmation.class.getResource("/com/github/st1cko/styles/theme.css").toExternalForm()
+        );
+
+        StackPane warningBadge = new StackPane(WarningIcon.get());
+        warningBadge.getStyleClass().add("alert-icon-badge");
+        alert.setGraphic(warningBadge);
+
+        alert.initStyle(StageStyle.TRANSPARENT);
+        dialogPane.getScene().setFill(Color.TRANSPARENT);
         alert.showAndWait();
+    }
+
+    public static void showValidationFeedback( List<String> feedback) {
+        showValidationFeedback(feedback, "Invalid Input");
     }
 
     public static final UnaryOperator<TextFormatter.Change> INTEGER_FILTER = change -> {

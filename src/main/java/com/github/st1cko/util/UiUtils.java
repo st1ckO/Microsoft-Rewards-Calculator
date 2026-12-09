@@ -7,7 +7,7 @@ import javafx.scene.control.ButtonBase;
 import javafx.util.Duration;
 
 public final class UiUtils {
-    private static final Duration DEFAULT_COOLDOWN = Duration.millis(300);
+    private static final Duration DEFAULT_COOLDOWN = Duration.millis(200);
 
     public static void setDebouncedAction(ButtonBase button, Duration cooldown, EventHandler<ActionEvent> action) {
         button.setOnAction(event -> {

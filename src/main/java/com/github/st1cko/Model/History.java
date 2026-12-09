@@ -8,15 +8,15 @@ public class History {
     private final LocalDateTime createdAt;
     private final int startingPoints;
     private final int targetPoints;
-    private final int totalPointsCalculated;
+    private final int totalPointsGained;
     private final LocalDate targetReachedDate;
 
-    public History(TreeNode root, LocalDateTime createdAt, int startingPoints, int targetPoints, int totalPointsCalculated, LocalDate targetReachedDate) {
+    public History(TreeNode root, LocalDateTime createdAt, int startingPoints, int targetPoints, int totalPointsGained, LocalDate targetReachedDate) {
         this.root = root;
         this.createdAt = createdAt;
         this.startingPoints = startingPoints;
         this.targetPoints = targetPoints;
-        this.totalPointsCalculated = totalPointsCalculated;
+        this.totalPointsGained = totalPointsGained;
         this.targetReachedDate = targetReachedDate;
     }
 
@@ -36,8 +36,8 @@ public class History {
         return targetPoints;
     }
 
-    public int getTotalPointsCalculated() {
-        return totalPointsCalculated;
+    public int getTotalPointsGained() {
+        return totalPointsGained;
     }
 
     public LocalDate getTargetReachedDate() {

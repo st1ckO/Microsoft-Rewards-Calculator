@@ -25,7 +25,7 @@ public class StreakCard extends VBox{
         Label totalPoints = new Label();
 
         IntegerBinding sumBinding = Bindings.createIntegerBinding(this::getTotalPoints, streak.getPointsList());
-        totalPoints.textProperty().bind(Bindings.format("+%d pts", sumBinding));
+        totalPoints.textProperty().bind(Bindings.format("+%,d pts", sumBinding));
         totalPoints.getStyleClass().add("mono-md");
         title.textProperty().bind(streak.titleProperty());
         title.getStyleClass().add("title-md");

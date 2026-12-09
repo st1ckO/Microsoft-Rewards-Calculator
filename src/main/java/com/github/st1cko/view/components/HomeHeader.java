@@ -82,7 +82,7 @@ public class HomeHeader extends HBox {
 
         UiUtils.setDebouncedAction(addBtn, e -> fireEvent(new ButtonActionEvent(ButtonActionEvent.ADD, null)));
         UiUtils.setDebouncedAction(editBtn, e -> fireEvent(new ButtonActionEvent(ButtonActionEvent.EDIT, user)));
-        UiUtils.setDebouncedAction(simulateBtn, Duration.millis(5000), e -> fireEvent(new ButtonActionEvent(ButtonActionEvent.SIMULATE, null)));
+        UiUtils.setDebouncedAction(simulateBtn, e -> fireEvent(new ButtonActionEvent(ButtonActionEvent.SIMULATE, null)));
 
         HBox buttons = new HBox(addBtn, editBtn, simulateBtn);
         getChildren().addAll(nonButtons, buttons);

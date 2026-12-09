@@ -16,8 +16,8 @@ public class UserEditForm implements Form {
 
     private final int MIN_ZERO = 0;
     private final int MIN_ONE = 1;
-    private final int CURRENT_MAX = 9999999;
-    private final int TARGET_MAX = 10000000;
+    private final int CURRENT_MAX = 99999;
+    private final int TARGET_MAX = 100000;
     private final int STAMP_MAX = 12;
     private final Spinner<Integer> currentPointsField;
     private final Spinner<Integer> targetPointsField;

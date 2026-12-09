@@ -43,7 +43,7 @@ public class User {
     }
 
     public void addHistory(History history) {
-        calculationHistory.add(history);
+        calculationHistory.add(0, history);
     }
 
     // Getters
@@ -93,6 +93,10 @@ public class User {
         sources.addAll(quests);
 
         return sources;
+    }
+
+    public boolean isEmpty() {
+        return (streaks.isEmpty() && quests.isEmpty() && monthlyBonuses.isEmpty());
     }
 
     // Deletion
