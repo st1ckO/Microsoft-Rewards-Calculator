@@ -41,7 +41,7 @@ public class MonthlyBonusAddForm implements Form {
     public void save() {
         String title = titleField.getText();
         int points = pointsField.getValue();
-        user.addMonthlyBonus(new MonthlyBonus(title, points));
+        user.addMonthlyBonus(new MonthlyBonus(title, points));        
     }
 
     @Override

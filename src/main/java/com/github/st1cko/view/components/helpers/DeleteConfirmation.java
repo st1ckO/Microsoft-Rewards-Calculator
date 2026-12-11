@@ -14,6 +14,8 @@ import javafx.scene.paint.Color;
 import javafx.stage.StageStyle;
 
 public class DeleteConfirmation {
+    private DeleteConfirmation() {}
+    
     public static boolean show(String itemName) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setHeaderText("Delete " + itemName + "?");

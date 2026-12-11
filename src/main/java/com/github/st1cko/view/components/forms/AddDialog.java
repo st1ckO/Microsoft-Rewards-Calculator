@@ -38,6 +38,7 @@ public class AddDialog {
     private final StreakAddForm streakForm;
     private final QuestAddForm questForm;
     private final MonthlyBonusAddForm bonusForm;
+    private boolean saved = false;
     
     public AddDialog(Window owner, User user) {
         streakForm = new StreakAddForm(user);
@@ -91,14 +92,16 @@ public class AddDialog {
             }
 
             selectedForm.save();
+            saved = true;
             stage.close();
         });
 
         cancelBtn.setOnAction(e -> close());
     }
 
-    public void show() {
+    public boolean show() {
         stage.showAndWait();
+        return saved;
     }
 
     public void close() {

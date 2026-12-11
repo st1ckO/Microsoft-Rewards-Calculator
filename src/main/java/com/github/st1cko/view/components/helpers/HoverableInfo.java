@@ -12,6 +12,8 @@ import javafx.scene.text.Text;
 import javafx.util.Duration;
 
 public class HoverableInfo {
+    private HoverableInfo() {}
+
     public static Node create(String tooltipText) {
         return create(tooltipText, 9); // Default radius of 9px (18px diameter)
     }

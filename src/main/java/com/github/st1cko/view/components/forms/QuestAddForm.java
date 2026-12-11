@@ -116,7 +116,7 @@ public class QuestAddForm implements Form {
                 user.addQuest(Quest.weeklyQuestClaimedOnce(title, points, daysNeeded, daysClaimed));
             }
         } else if (rbMonthly.isSelected()) {
-            user.addQuest(Quest.montlhyQuest(title, points, daysNeeded, daysClaimed));
+            user.addQuest(Quest.monthlyQuest(title, points, daysNeeded, daysClaimed));
         }
     }
 

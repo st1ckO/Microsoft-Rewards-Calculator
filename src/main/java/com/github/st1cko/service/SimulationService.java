@@ -15,6 +15,7 @@ import com.github.st1cko.model.PointSource;
 import com.github.st1cko.model.Streak;
 import com.github.st1cko.model.TreeNode;
 import com.github.st1cko.model.User;
+import com.github.st1cko.repository.HistoryRepository;
 
 //! Assumes that all points and progress are done for the day so the calculation starts the next day
 public class SimulationService {
@@ -24,7 +25,7 @@ public class SimulationService {
         this.user = user;
     }
 
-    public void simulateToReachTarget() {
+    public History simulateToReachTarget() {
         TreeNode root = new TreeNode("root", 0, new ArrayList<>());
         int accumulatedPoints = user.getCurrentPoints();
         int targetPoints = user.getTargetPoints();
@@ -148,7 +149,7 @@ public class SimulationService {
         }
 
         History history = new History(root, LocalDateTime.now(), user.getCurrentPoints(), targetPoints, root.getPoints(), currentDate.minusDays(1));
-        user.addHistory(history);
+        return history;
     }
 
     private boolean simulateQuest(Map<PointSource, Integer> progress, TreeNode quest, QuestFrequency frequency, boolean isNewWeek, boolean isNewMonth) {

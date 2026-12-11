@@ -42,7 +42,7 @@ public class MonthlyBonusEditForm implements Form {
     @Override
     public void save() {
         bonus.setTitle(titleField.getText());
-        bonus.setPoints(pointsField.getValue());
+        bonus.setPoints(pointsField.getValue());        
     }
 
     @Override

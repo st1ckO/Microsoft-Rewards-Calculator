@@ -1,7 +1,7 @@
 package com.github.st1cko.view.components.cards;
 
 import com.github.st1cko.model.PointSource;
-import com.github.st1cko.util.ButtonActionEvent;
+import com.github.st1cko.util.CustomActionEvent;
 import com.github.st1cko.util.UiUtils;
 import com.github.st1cko.view.components.helpers.Spacer;
 
@@ -37,8 +37,8 @@ public class CardButtons extends HBox {
         editBtn.setGraphicTextGap(3);
         editBtn.getStyleClass().add("btn-card-action");
         
-        UiUtils.setDebouncedAction(deleteBtn, e -> fireEvent(new ButtonActionEvent(ButtonActionEvent.DELETE, source)));
-        UiUtils.setDebouncedAction(editBtn, e -> fireEvent(new ButtonActionEvent(ButtonActionEvent.EDIT, source)));
+        UiUtils.setDebouncedAction(deleteBtn, e -> fireEvent(new CustomActionEvent(CustomActionEvent.DELETE, source)));
+        UiUtils.setDebouncedAction(editBtn, e -> fireEvent(new CustomActionEvent(CustomActionEvent.EDIT, source)));
 
         getChildren().addAll(Spacer.get(), deleteBtn, editBtn);
     }

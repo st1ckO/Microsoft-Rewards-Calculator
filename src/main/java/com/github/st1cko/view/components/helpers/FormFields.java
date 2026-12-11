@@ -18,11 +18,11 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
 public class FormFields {
+    private FormFields() {}
+
     public static Node create(String label, TextField field) {
         // TODO: Apply CSS
         return new VBox(5, new Label(label), field);
@@ -77,14 +77,19 @@ public class FormFields {
 
     public static void showValidationFeedback(List<String> feedback, String title) {
         // TODO: Apply CSS
+        String message = String.join("\n", feedback);
         Alert alert = new Alert(AlertType.WARNING);
         alert.setHeaderText(title);
-        alert.setContentText(String.join("\n", feedback));
+
+        Label content = new Label(message);
+        content.setWrapText(true);
+        content.setMaxWidth(Double.MAX_VALUE);
 
         DialogPane dialogPane = alert.getDialogPane();
         dialogPane.getStylesheets().add(
             DeleteConfirmation.class.getResource("/com/github/st1cko/styles/theme.css").toExternalForm()
         );
+        dialogPane.setContent(content);
 
         StackPane warningBadge = new StackPane(WarningIcon.get());
         warningBadge.getStyleClass().add("alert-icon-badge");
@@ -95,7 +100,7 @@ public class FormFields {
         alert.showAndWait();
     }
 
-    public static void showValidationFeedback( List<String> feedback) {
+    public static void showValidationFeedback(List<String> feedback) {
         showValidationFeedback(feedback, "Invalid Input");
     }
 

@@ -9,6 +9,8 @@ import javafx.util.Duration;
 public final class UiUtils {
     private static final Duration DEFAULT_COOLDOWN = Duration.millis(200);
 
+    private UiUtils() {}
+
     public static void setDebouncedAction(ButtonBase button, Duration cooldown, EventHandler<ActionEvent> action) {
         button.setOnAction(event -> {
             button.setDisable(true);

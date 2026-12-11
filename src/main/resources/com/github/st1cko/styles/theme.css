@@ -516,3 +516,16 @@
     -fx-padding: 12px 16px;
 }
 
+.alert-copyable-text,
+.alert-copyable-text .scroll-pane,
+.alert-copyable-text .viewport,
+.alert-copyable-text .content {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.alert-copyable-text:focused {
+    -fx-background-color: transparent;
+}
+

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.github.st1cko.model.User;
-import com.github.st1cko.util.ButtonActionEvent;
+import com.github.st1cko.util.CustomActionEvent;
 import com.github.st1cko.util.UiUtils;
 import com.github.st1cko.view.components.helpers.Spacer;
 
@@ -13,8 +13,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.util.Duration;
-
 public class HomeHeader extends HBox {
     private User user;
     private HBox stampCircles;
@@ -80,9 +78,9 @@ public class HomeHeader extends HBox {
         addBtn.getStyleClass().add("btn-primary");
         simulateBtn.getStyleClass().add("btn-success");
 
-        UiUtils.setDebouncedAction(addBtn, e -> fireEvent(new ButtonActionEvent(ButtonActionEvent.ADD, null)));
-        UiUtils.setDebouncedAction(editBtn, e -> fireEvent(new ButtonActionEvent(ButtonActionEvent.EDIT, user)));
-        UiUtils.setDebouncedAction(simulateBtn, e -> fireEvent(new ButtonActionEvent(ButtonActionEvent.SIMULATE, null)));
+        UiUtils.setDebouncedAction(addBtn, e -> fireEvent(new CustomActionEvent(CustomActionEvent.ADD, null)));
+        UiUtils.setDebouncedAction(editBtn, e -> fireEvent(new CustomActionEvent(CustomActionEvent.EDIT, user)));
+        UiUtils.setDebouncedAction(simulateBtn, e -> fireEvent(new CustomActionEvent(CustomActionEvent.SIMULATE, null)));
 
         HBox buttons = new HBox(addBtn, editBtn, simulateBtn);
         getChildren().addAll(nonButtons, buttons);

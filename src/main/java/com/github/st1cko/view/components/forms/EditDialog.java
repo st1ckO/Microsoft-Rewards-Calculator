@@ -33,6 +33,7 @@ public class EditDialog {
     private final Button saveBtn = new Button("Save");
     private final HBox footer = new HBox(10, Spacer.get(), cancelBtn, saveBtn);
     private final VBox formContainer = new VBox();
+    private boolean saved = false;
 
     public EditDialog(Window owner, Object model) {
         this.model = model;
@@ -101,14 +102,16 @@ public class EditDialog {
             }
 
             editForm.save();
+            saved = true;
             stage.close();
         });
 
         cancelBtn.setOnAction(e -> close());
     }
 
-    public void show() {
+    public boolean show() {
         stage.showAndWait();
+        return saved;
     }
 
     public void close() {

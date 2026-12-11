@@ -42,7 +42,7 @@ public class Quest implements PointSource {
     }
 
     // Assumes that today is considered as done
-    public static Quest montlhyQuest(String title, int points, int daysNeededToComplete, int daysDone) {
+    public static Quest monthlyQuest(String title, int points, int daysNeededToComplete, int daysDone) {
         return new Quest(title, QuestFrequency.MONTHLY, points, false, daysNeededToComplete, daysDone);
     }
 

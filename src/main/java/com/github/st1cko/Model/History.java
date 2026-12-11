@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class History {
+    private int id;
     private final TreeNode root;
     private final LocalDateTime createdAt;
     private final int startingPoints;
@@ -18,6 +19,14 @@ public class History {
         this.targetPoints = targetPoints;
         this.totalPointsGained = totalPointsGained;
         this.targetReachedDate = targetReachedDate;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public int getId() {
+        return id;
     }
 
     public TreeNode getRoot() {
@@ -43,4 +52,5 @@ public class History {
     public LocalDate getTargetReachedDate() {
         return targetReachedDate;
     }
+
 }

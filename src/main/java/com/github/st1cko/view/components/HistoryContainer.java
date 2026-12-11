@@ -6,7 +6,7 @@ import java.util.Locale;
 
 import com.github.st1cko.model.History;
 import com.github.st1cko.model.TreeNode;
-import com.github.st1cko.util.ButtonActionEvent;
+import com.github.st1cko.util.CustomActionEvent;
 import com.github.st1cko.util.UiUtils;
 import com.github.st1cko.view.components.helpers.Spacer;
 
@@ -105,7 +105,7 @@ public class HistoryContainer extends VBox {
             collapseTree();
         });
 
-        UiUtils.setDebouncedAction(deleteBtn, e -> fireEvent(new ButtonActionEvent(ButtonActionEvent.DELETE, history)));
+        UiUtils.setDebouncedAction(deleteBtn, e -> fireEvent(new CustomActionEvent(CustomActionEvent.DELETE, history)));
     }
 
     private void collapseTree() {

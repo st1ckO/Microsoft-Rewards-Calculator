@@ -1,18 +1,26 @@
 package com.github.st1cko;
 
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.List;
 import java.util.Objects;
 
 import com.github.st1cko.controller.HistoryController;
 import com.github.st1cko.controller.HomeController;
 import com.github.st1cko.model.User;
+import com.github.st1cko.repository.Database;
+import com.github.st1cko.repository.HistoryRepository;
+import com.github.st1cko.repository.UserRepository;
 import com.github.st1cko.service.SimulationService;
 import com.github.st1cko.view.HistoryView;
 import com.github.st1cko.view.HomeView;
 import com.github.st1cko.view.MainView;
+import com.github.st1cko.view.components.helpers.FormFields;
 
 /**
  * JavaFX App
@@ -21,6 +29,19 @@ public class App extends Application {
     @Override
     public void start(Stage stage) {
         User user = new User();
+        UserRepository userRepository;
+        HistoryRepository historyRepository;
+
+        try {
+            Database.initialize();
+            userRepository = new UserRepository(user);
+            historyRepository = new HistoryRepository(user);
+        } catch (SQLException | IOException e) {
+            FormFields.showValidationFeedback(List.of(e.getMessage()), "Loading Database Error");
+            Platform.exit();
+            return;
+        }
+
         SimulationService simulationService = new SimulationService(user);
 
         // Views
@@ -33,10 +54,10 @@ public class App extends Application {
         scene.getStylesheets().add(css);
 
         // Controllers
-        HomeController homeController = new HomeController(user, homeView, mainView, simulationService);
-        HistoryController historyController = new HistoryController(user, historyView);
+        HomeController homeController = new HomeController(user, homeView, mainView, simulationService, userRepository, historyRepository);
+        HistoryController historyController = new HistoryController(user, historyView, historyRepository);
 
-        stage.setTitle("Bing Rewards Calculator");
+        stage.setTitle("Microsoft Rewards Calculator");
         stage.setScene(scene);
         stage.setMaximized(true);
         stage.show();

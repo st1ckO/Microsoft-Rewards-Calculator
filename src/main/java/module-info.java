@@ -1,7 +1,9 @@
 module com.github.st1cko {
+    requires com.fasterxml.jackson.databind;
     requires javafx.controls;
-    requires javafx.fxml;
+    requires java.sql;
 
-    opens com.github.st1cko to javafx.fxml;
     exports com.github.st1cko;
+    opens com.github.st1cko to javafx.graphics;
+    opens com.github.st1cko.repository to com.fasterxml.jackson.databind;
 }
