@@ -5,6 +5,7 @@ import com.github.st1cko.model.PointSource;
 import com.github.st1cko.model.Quest;
 import com.github.st1cko.model.Streak;
 
+import javafx.scene.control.Separator;
 import javafx.scene.layout.VBox;
 
 public class SourceCard extends VBox {
@@ -18,18 +19,23 @@ public class SourceCard extends VBox {
     private void init() {
         getStyleClass().add("point-card");
 
+        VBox card;
+
         if (source instanceof Streak) {
-            StreakCard card = new StreakCard((Streak) source);
+            card = new StreakCard((Streak) source);
             getChildren().add(card);
         } else if (source instanceof Quest) {
-            QuestCard card = new QuestCard((Quest) source);
+            card = new QuestCard((Quest) source);
             getChildren().add(card);
         } else if (source instanceof MonthlyBonus) {
-            MonthlyBonusCard card = new MonthlyBonusCard((MonthlyBonus) source);
+            card = new MonthlyBonusCard((MonthlyBonus) source);
             getChildren().add(card);
         }
 
         // Buttons
-        getChildren().add(new CardButtons(source));
+        getChildren().addAll(new Separator(), new CardButtons(source));
+
+        // Layout
+        setSpacing(5);
     }
 }

@@ -13,6 +13,11 @@ import com.github.st1cko.view.HistoryView;
 import com.github.st1cko.view.components.helpers.DeleteConfirmation;
 import com.github.st1cko.view.components.helpers.FormFields;
 
+import javafx.application.Platform;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.stage.Stage;
+
 public class HistoryController {
     private final User user;
     private final HistoryView view;
@@ -28,27 +33,32 @@ public class HistoryController {
 
     public void attachEvents() {
         view.addEventHandler(CustomActionEvent.DELETE, e -> {
-            Object source = e.getSource();
-            confirmDelete(source);
+            confirmDelete(e.getData());
             e.consume();
         });
     }
 
-    private void confirmDelete(Object source) {
+    private void confirmDelete(Object data) {
         boolean deleteConfirmed = false; 
         
-        if (source instanceof History history) {
+        if (data instanceof History history) {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMM dd, yyyy (hh:mm a)");
+            double previousScrollPosition = view.getVvalue();
+
             deleteConfirmed = DeleteConfirmation.show(history.getCreatedAt().format(formatter));
+
+            Platform.runLater(() -> {
+                view.setVvalue(previousScrollPosition);
+            });
         }
 
         if (deleteConfirmed) {
-            handleDelete(source);
+            handleDelete(data);
         }
     }
 
-    private void handleDelete(Object source) {
-        if (source instanceof History history) {
+    private void handleDelete(Object data) {
+        if (data instanceof History history) {
             try {
                 if (historyRepository.delete(history.getId())) {
                     user.deleteHistory(history);

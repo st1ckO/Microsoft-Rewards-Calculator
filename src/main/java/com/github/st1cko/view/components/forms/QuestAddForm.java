@@ -44,15 +44,21 @@ public class QuestAddForm implements Form {
     private final Node daysNeededBox;
 
     public QuestAddForm(User user) {
-        // TODO: Apply CSS
         this.user = user;
+
+        frequencyLabel.getStyleClass().add("label-md");
+        rbOneTime.getStyleClass().add("body-sm");
+        rbWeekly.getStyleClass().add("body-sm");
+        rbMonthly.getStyleClass().add("body-sm");
 
         rbOneTime.setToggleGroup(frequencyGroup);
         rbWeekly.setToggleGroup(frequencyGroup);
         rbMonthly.setToggleGroup(frequencyGroup);
         rbOneTime.setSelected(true);
         frequencyContainer.getChildren().addAll(frequencyLabel, rbOneTime, rbWeekly, rbMonthly);
+        frequencyContainer.setSpacing(5);
 
+        isClaimedBox.getStyleClass().add("body-md");
         isClaimedBox.setSelected(false);
         isClaimedBox.setVisible(false);
         isClaimedBox.setManaged(false);

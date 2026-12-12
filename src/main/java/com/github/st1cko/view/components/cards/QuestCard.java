@@ -35,9 +35,9 @@ public class QuestCard extends VBox {
 
         // Quest information
         Label frequency = new Label(frequencyText());
-        frequency.getStyleClass().add("body-sm");
+        frequency.getStyleClass().add("body-md");
         Label progress = new Label();
-        progress.getStyleClass().add("body-sm");
+        progress.getStyleClass().add("body-md");
 
         progress.textProperty().bind(
             Bindings.when(quest.isClaimedDailyProperty())
@@ -46,6 +46,10 @@ public class QuestCard extends VBox {
         );
 
         getChildren().addAll(header, frequency, progress);
+
+        // Layout
+        setSpacing(7);
+        setPrefSize(400, 50);
     }
 
     private String frequencyText() {

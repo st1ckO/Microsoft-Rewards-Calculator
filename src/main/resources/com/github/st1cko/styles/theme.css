@@ -3,6 +3,14 @@
 }
 
 @font-face {
+    src: url("../fonts/InstrumentSans-SemiBold.ttf");
+}
+
+@font-face {
+    src: url("../fonts/InstrumentSans-Bold.ttf");
+}
+
+@font-face {
     src: url("../fonts/Mulish-Bold.ttf");
 }
 
@@ -127,6 +135,14 @@
     -fx-effect: dropshadow(gaussian, rgba(25, 28, 32, 0.18), 20, 0, 0, 6);
 }
 
+.modal-scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.modal-scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
 .modal-backdrop {
     -fx-background-color: rgba(25, 28, 32, 0.10);
 }
@@ -154,41 +170,44 @@
 
 .headline-md {
     -fx-font-family: "Mulish";
-    -fx-font-size: 20px;
+    -fx-font-size: 22px;
     -fx-font-weight: bold;
     -fx-text-fill: #191C20;
 }
 
 .title-lg {
     -fx-font-family: "Mulish";
-    -fx-font-size: 16px;
+    -fx-font-size: 18px;
     -fx-font-weight: bold;
     -fx-text-fill: #191C20;
 }
 
 .title-md {
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
+    -fx-font-family: "Instrument Sans SemiBold";
+    -fx-font-size: 15px;
     -fx-text-fill: #191C20;
 }
 
 .body-md {
+    -fx-font-family: "Instrument Sans";
     -fx-font-size: 13px;
-    -fx-text-fill: #414750;
+    -fx-text-fill: #191C20;
 }
 
 .body-sm {
+    -fx-font-family: "Instrument Sans";
     -fx-font-size: 12px;
     -fx-text-fill: #414750;
 }
 
 .label-md {
+    -fx-font-family: "Instrument Sans SemiBold";
     -fx-font-size: 12px;
-    -fx-font-weight: bold;
     -fx-text-fill: #191C20;
 }
 
 .label-sm {
+    -fx-font-family: "Instrument Sans SemiBold";
     -fx-font-size: 11px;
     -fx-text-fill: #414750;
 }
@@ -197,6 +216,10 @@
     -fx-font-family: "Spline Sans Mono SemiBold";
     -fx-font-size: 14px;
     -fx-text-fill: #00447A;
+}
+
+.mono-black {
+    -fx-text-fill: #191C20;
 }
 
 .mono-sm {
@@ -235,8 +258,8 @@
     -fx-border-radius: 4px;
     -fx-border-width: 1px;
     -fx-text-fill: #191C20;
+    -fx-font-family: "Instrument Sans SemiBold";
     -fx-font-size: 13px;
-    -fx-font-weight: bold;
     -fx-padding: 8px 14px;
     -fx-cursor: hand;
 }
@@ -282,7 +305,7 @@
     -fx-background-color: #F2F3F9;
     -fx-border-color: #C1C7D2;
     -fx-text-fill: #191C20;
-    -fx-font-size: 12px;
+    -fx-font-size: 14px;
     -fx-padding: 4px 8px;
 }
 
@@ -312,6 +335,13 @@
 
 .button.btn-card-delete:hover .delete-icon {
     -fx-fill: #93000A;
+}
+
+.button.btn-close {
+    -fx-font-family: "Instrument Sans SemiBold";
+    -fx-font-size: 12px;
+    -fx-text-fill: #191C20;
+    -fx-padding: 4px 7px;
 }
 
 /* =========================================================
@@ -354,12 +384,12 @@
     -fx-font-size: 11px;
     -fx-font-weight: bold;
     -fx-alignment: CENTER;
-    -fx-min-width: 20px;
-    -fx-min-height: 20px;
-    -fx-pref-width: 20px;
-    -fx-pref-height: 20px;
-    -fx-max-width: 20px;
-    -fx-max-height: 20px;
+    -fx-min-width: 23px;
+    -fx-min-height: 23px;
+    -fx-pref-width: 23px;
+    -fx-pref-height: 23px;
+    -fx-max-width: 23px;
+    -fx-max-height: 23px;
     -fx-padding: 0;
 }
 
@@ -422,10 +452,27 @@
     -fx-padding: 8px 12px;
 }
 
-.tree-table-view .column-header .label {
-    -fx-font-size: 12px;
-    -fx-font-weight: bold;
+.tree-table-view .column-header.title-header .label {
+    -fx-alignment: CENTER_LEFT;
+    -fx-font-size: 13px;
     -fx-text-fill: #191C20;
+}
+
+.tree-table-view .column-header.points-header .label {
+    -fx-alignment: CENTER_RIGHT;
+    -fx-font-size: 13px;
+    -fx-text-fill: #00447A;
+}
+
+.tree-table-cell.title-col {
+    -fx-font-family: "Instrument Sans";
+    -fx-font-size: 14px;
+}
+
+.tree-table-cell.points-col {
+    -fx-alignment: CENTER_RIGHT;
+    -fx-font-family: "Spline Sans Mono SemiBold";
+    -fx-font-size: 13px;
 }
 
 .tree-table-row-cell {

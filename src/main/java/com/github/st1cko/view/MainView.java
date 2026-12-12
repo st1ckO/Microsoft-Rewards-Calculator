@@ -9,7 +9,7 @@ public class MainView extends TabPane {
     private final Tab homeTab;
     private final Tab historyTab;
     
-    // Child Vie
+    // Child Views
     
     public MainView(HomeView homeView, HistoryView historyView) {
         this.homeView = homeView;

@@ -11,6 +11,8 @@ import com.github.st1cko.util.UiUtils;
 import com.github.st1cko.view.components.helpers.Spacer;
 
 import javafx.beans.property.ReadOnlyObjectWrapper;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Separator;
@@ -18,6 +20,7 @@ import javafx.scene.control.TreeItem;
 import javafx.scene.control.TreeTableColumn;
 import javafx.scene.control.TreeTableView;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
 public class HistoryContainer extends VBox {
@@ -37,18 +40,21 @@ public class HistoryContainer extends VBox {
     }
 
     private void init() {
-        // TODO: Apply CSS
         TreeTableColumn<TreeNode, String> titleCol = new TreeTableColumn<>("Title");
         titleCol.setPrefWidth(200);
         titleCol.setCellValueFactory(param -> 
             new ReadOnlyObjectWrapper<>(param.getValue().getValue().getDisplayText())
         );
+        titleCol.getStyleClass().addAll("mono-md", "title-header", "title-col");
 
-        TreeTableColumn<TreeNode, Integer> pointsCol = new TreeTableColumn<>("Points");
+        TreeTableColumn<TreeNode, String> pointsCol = new TreeTableColumn<>("Points");
         pointsCol.setPrefWidth(100);
-        pointsCol.setCellValueFactory(param -> 
-            new ReadOnlyObjectWrapper<>(param.getValue().getValue().getPoints())
-        );
+        pointsCol.setCellValueFactory(param ->  {
+            var item = param.getValue().getValue();
+            String formatted = "+" + item.getPoints() + " pts";
+            return new ReadOnlyObjectWrapper<>(formatted);
+        });
+        pointsCol.getStyleClass().addAll("mono-md", "points-header", "points-col");
 
         TreeItem<TreeNode> rootItem = buildTreeItem(history.getRoot());
 
@@ -56,20 +62,29 @@ public class HistoryContainer extends VBox {
         tree.getColumns().addAll(titleCol, pointsCol);
         tree.setShowRoot(false);
         tree.setColumnResizePolicy(TreeTableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
-        setTreeExpanded(tree.getRoot(), true);
 
+        setTreeExpanded(tree.getRoot(), true);
         getChildren().addAll(getHeader(), tree);
+
+        // Layout
+        setSpacing(20);
+        setPadding(new Insets(20));
     }
 
     private VBox getHeader() {
-        // TODO: Apply CSS
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMM dd, yyyy (hh:mm a)");
         Label timestamp = new Label(history.getCreatedAt().format(formatter));
+        timestamp.getStyleClass().add("headline-md");
+        timestamp.setAlignment(Pos.CENTER);
 
         HBox buttons = new HBox(expandBtn, collapseBtn, deleteBtn);
+        deleteBtn.getStyleClass().add("btn-destructive");
+        buttons.setSpacing(10);
+        buttons.setPadding(new Insets(0, 10, 5, 0));
         attachEvents();
 
         HBox headerTop = new HBox(timestamp, Spacer.get(), buttons);
+        headerTop.setPadding(new Insets(10, 10, 5, 10));
 
         VBox startingPoints = formattedBox(
             "Starting Points", 
@@ -90,9 +105,17 @@ public class HistoryContainer extends VBox {
             String.format(Locale.ENGLISH, "%tb %td, %tY", date, date, date)
         );
 
+        HBox.setHgrow(startingPoints, Priority.ALWAYS);
+        HBox.setHgrow(targetPoints, Priority.ALWAYS);
+        HBox.setHgrow(totalGained, Priority.ALWAYS);
+        HBox.setHgrow(targetReachedDate, Priority.ALWAYS);
+
         HBox headerBottom = new HBox(startingPoints, targetPoints, totalGained, targetReachedDate);
+        headerBottom.setPadding(new Insets(5, 10, 10, 10));
 
         VBox header = new VBox(headerTop, new Separator(), headerBottom);
+        
+        header.getStyleClass().add("streak-day-cell");
         return header;
     }
 
@@ -105,7 +128,7 @@ public class HistoryContainer extends VBox {
             collapseTree();
         });
 
-        UiUtils.setDebouncedAction(deleteBtn, e -> fireEvent(new CustomActionEvent(CustomActionEvent.DELETE, history)));
+        UiUtils.setDebouncedAction(deleteBtn, e -> fireEvent(new CustomActionEvent(CustomActionEvent.DELETE, history, deleteBtn)));
     }
 
     private void collapseTree() {
@@ -131,10 +154,13 @@ public class HistoryContainer extends VBox {
     }
     
     private VBox formattedBox(String title, String info) {
-        // TODO: Apply CSS
         Label titleLabel = new Label(title);
         Label infoLabel = new Label(info);
         VBox box = new VBox(titleLabel, infoLabel);
+        
+        titleLabel.getStyleClass().add("label-sm");
+        infoLabel.getStyleClass().addAll("mono-md", "mono-black");
+        box.setSpacing(5);
 
         return box;
     }

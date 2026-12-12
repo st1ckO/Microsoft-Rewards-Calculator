@@ -6,6 +6,7 @@ import com.github.st1cko.view.components.HistoryContainer;
 
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
+import javafx.geometry.Insets;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
 
@@ -19,9 +20,16 @@ public class HistoryView extends ScrollPane {
     }
 
     private void init() {
-        // TODO: Apply CSS
         setContent(mainContainer);
+
+        setFitToWidth(true);
+        setFitToHeight(false);
+        setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
+        setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+
         mainContainer.setSpacing(15);
+        // mainContainer.setFillWidth(true);
+        // mainContainer.setMaxWidth(Double.MAX_VALUE);
 
         bindHistory();
     }

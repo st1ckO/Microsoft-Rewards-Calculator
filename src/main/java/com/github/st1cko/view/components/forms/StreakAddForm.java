@@ -25,7 +25,6 @@ public class StreakAddForm implements Form {
     private final List<Spinner<Integer>> pointFields = new ArrayList<>();
 
     public StreakAddForm(User user) {
-        // TODO: Apply CSS
         this.user = user;
         
         root.getChildren().add(FormFields.create("Streak Title", titleField));

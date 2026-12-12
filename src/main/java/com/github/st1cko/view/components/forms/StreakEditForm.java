@@ -24,7 +24,6 @@ public class StreakEditForm implements Form {
     private final List<Spinner<Integer>> pointFields = new ArrayList<>();
 
     public StreakEditForm(Streak streak) {
-        // TODO: Apply CSS
         this.streak = streak;
 
         titleField.setText(streak.getTitle());

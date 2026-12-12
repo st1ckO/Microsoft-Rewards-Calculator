@@ -9,15 +9,18 @@ import com.github.st1cko.model.User;
 import com.github.st1cko.view.components.helpers.FormFields;
 import com.github.st1cko.view.components.helpers.Spacer;
 
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Separator;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import javafx.stage.Window;
 
 public class EditDialog {
@@ -28,6 +31,10 @@ public class EditDialog {
     private final ScrollPane root = new ScrollPane();
     private final VBox mainBox = new VBox(12);
     private String type = "";
+
+    private final Label headerLabel = new Label();
+    private final Button closeBtn = new Button("X");
+    private final HBox header = new HBox(headerLabel, Spacer.get(), closeBtn);
 
     private final Button cancelBtn = new Button("Cancel");
     private final Button saveBtn = new Button("Save");
@@ -45,18 +52,40 @@ public class EditDialog {
         configureForm();
         attachEvents();
 
-        stage.setScene(new Scene(root));
+        Scene modalScene = new Scene(root);
+        modalScene.getStylesheets().add(
+            EditDialog.class.getResource("/com/github/st1cko/styles/theme.css").toExternalForm()
+        );
+
+        stage.initStyle(StageStyle.TRANSPARENT);
+        stage.setScene(modalScene);
         stage.sizeToScene();
         stage.centerOnScreen();
-        stage.setTitle("Edit " + type);
     }
 
     private void buildUI() {
-        // TODO: Apply CSS
+        headerLabel.setText("Edit " + type);
+        headerLabel.getStyleClass().add("title-lg");
+        headerLabel.setAlignment(Pos.CENTER);
+        closeBtn.getStyleClass().add("btn-close");
+
         footer.setAlignment(Pos.CENTER_LEFT);
 
-        mainBox.getChildren().addAll(formContainer, new Separator(), footer);
+        mainBox.getChildren().addAll(
+            header, 
+            new Separator(), 
+            formContainer, 
+            new Separator(), 
+            footer
+        );
+        mainBox.setPadding(new Insets(10));
+
         root.getStyleClass().add("modal-dialog");
+        root.setFitToWidth(true);
+        root.setFitToHeight(false);
+        root.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        root.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+
         root.setContent(mainBox);
     }
 
@@ -93,6 +122,10 @@ public class EditDialog {
     }
 
     private void attachEvents() {
+        closeBtn.setOnAction(e -> {
+            close();
+        });
+
         saveBtn.setOnAction(e -> {
             List<String> feedback = editForm.validateInput();
 
@@ -103,7 +136,7 @@ public class EditDialog {
 
             editForm.save();
             saved = true;
-            stage.close();
+            close();
         });
 
         cancelBtn.setOnAction(e -> close());

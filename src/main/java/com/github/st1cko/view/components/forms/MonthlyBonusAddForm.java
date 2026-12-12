@@ -23,7 +23,6 @@ public class MonthlyBonusAddForm implements Form {
     private final Spinner<Integer> pointsField = new Spinner<>(MIN, MAX_POINTS, MIN);
 
     public MonthlyBonusAddForm(User user) {
-        // TODO: Apply CSS
         this.user = user;
 
         root.getChildren().addAll(

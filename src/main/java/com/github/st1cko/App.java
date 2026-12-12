@@ -49,7 +49,7 @@ public class App extends Application {
         HistoryView historyView = new HistoryView(user);
         MainView mainView = new MainView(homeView, historyView);
 
-        Scene scene = new Scene(mainView);
+        Scene scene = new Scene(mainView, 1420, 720);
         String css = Objects.requireNonNull(getClass().getResource("/com/github/st1cko/styles/theme.css"), "Missing css file").toExternalForm();
         scene.getStylesheets().add(css);
 
@@ -57,9 +57,12 @@ public class App extends Application {
         HomeController homeController = new HomeController(user, homeView, mainView, simulationService, userRepository, historyRepository);
         HistoryController historyController = new HistoryController(user, historyView, historyRepository);
 
+        // Layout
+        stage.setMinWidth(1430);
+        stage.setMinHeight(600);
+
         stage.setTitle("Microsoft Rewards Calculator");
         stage.setScene(scene);
-        stage.setMaximized(true);
         stage.show();
     }
 

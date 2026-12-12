@@ -10,15 +10,21 @@ public final class CustomActionEvent extends Event {
     public static final EventType<CustomActionEvent> SIMULATE = new EventType<>(Event.ANY, "SIMULATE");
     public static final EventType<CustomActionEvent> UPDATE_DB = new EventType<>(Event.ANY, "UPDATE USER");
 
-    private final Object source;
+    private final Object data;
+    private final Object actualSource;
 
-    public CustomActionEvent(EventType<? extends CustomActionEvent> eventType, Object source) {
+    public CustomActionEvent(EventType<? extends CustomActionEvent> eventType, Object data, Object actualSource) {
         super(eventType);
-        this.source = source;
+        this.data = data;
+        this.actualSource = actualSource;
     }
 
-    public Object getSource() {
-        return source;
+    public Object getData() {
+        return data;
+    }
+
+    public Object getActualSource() {
+        return actualSource;
     }
 
     @Override 

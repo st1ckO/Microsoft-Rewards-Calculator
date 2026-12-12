@@ -22,6 +22,8 @@ import com.github.st1cko.view.components.forms.EditDialog;
 import com.github.st1cko.view.components.helpers.DeleteConfirmation;
 import com.github.st1cko.view.components.helpers.FormFields;
 
+import javafx.stage.Stage;
+
 public class HomeController {
     private final User user;
     private final HomeView view;
@@ -42,14 +44,14 @@ public class HomeController {
 
     public void attachEvents() {
         view.addEventHandler(CustomActionEvent.DELETE, e -> {
-            Object source = e.getSource();
-            confirmDelete(source);
+            Object data = e.getData();
+            confirmDelete(data);
             e.consume();
         });
 
         view.addEventHandler(CustomActionEvent.EDIT, e -> {
-            Object source = e.getSource();
-            showEditForm(source);
+            Object data = e.getData();
+            showEditForm(data);
             e.consume();
         });
         
@@ -92,41 +94,41 @@ public class HomeController {
         });
     }
 
-    private void confirmDelete(Object source) {
+    private void confirmDelete(Object data) {
         boolean deleteConfirmed = false; 
         
-        if (source instanceof PointSource pointSource) {
+        if (data instanceof PointSource pointSource) {
             deleteConfirmed = DeleteConfirmation.show(pointSource.getTitle());
         }
 
         if (deleteConfirmed) {
-            handleDelete(source);
+            handleDelete(data);
         }
     }
 
-    private void handleDelete(Object source) {
-        if (source instanceof Streak) {
-            user.deleteStreak((Streak) source);
-        } else if (source instanceof Quest) {
-            user.deleteQuest((Quest) source);
-        } else if (source instanceof MonthlyBonus) {
-            user.deleteMonthlyBonus((MonthlyBonus) source);
+    private void handleDelete(Object data) {
+        if (data instanceof Streak) {
+            user.deleteStreak((Streak) data);
+        } else if (data instanceof Quest) {
+            user.deleteQuest((Quest) data);
+        } else if (data instanceof MonthlyBonus) {
+            user.deleteMonthlyBonus((MonthlyBonus) data);
         }
 
-        view.fireEvent(new CustomActionEvent(CustomActionEvent.UPDATE_DB, null));
+        view.fireEvent(new CustomActionEvent(CustomActionEvent.UPDATE_DB, null, null));
     }
 
-    private void showEditForm(Object source) {
-        EditDialog dialog = new EditDialog(view.getScene().getWindow(), source);
+    private void showEditForm(Object data) {
+        EditDialog dialog = new EditDialog(view.getScene().getWindow(), data);
         if (dialog.show()) {
-            view.fireEvent(new CustomActionEvent(CustomActionEvent.UPDATE_DB, null));
+            view.fireEvent(new CustomActionEvent(CustomActionEvent.UPDATE_DB, null, null));
         }
     }
 
     private void showAddForm() {
         AddDialog dialog = new AddDialog(view.getScene().getWindow(), user);
         if (dialog.show()) {
-            view.fireEvent(new CustomActionEvent(CustomActionEvent.UPDATE_DB, null));
+            view.fireEvent(new CustomActionEvent(CustomActionEvent.UPDATE_DB, null, null));
         }
     }
 }

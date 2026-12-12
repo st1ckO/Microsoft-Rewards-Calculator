@@ -6,6 +6,7 @@ import java.util.function.UnaryOperator;
 
 import com.github.st1cko.view.components.icons.WarningIcon;
 
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
@@ -24,33 +25,46 @@ public class FormFields {
     private FormFields() {}
 
     public static Node create(String label, TextField field) {
-        // TODO: Apply CSS
-        return new VBox(5, new Label(label), field);
+        return create(label, field, "");
     }
 
     public static Node create(String label, TextField field, String tooltipText) {
-        // TODO: Apply CSS
-        HBox labelContainer = new HBox(new Label(label), HoverableInfo.create(tooltipText));
-        return new VBox(5, labelContainer, field);
+        Label lbl = new Label(label);
+        lbl.getStyleClass().add("label-md");
+        field.setMaxWidth(Double.MAX_VALUE);
+
+        if (tooltipText.isBlank()) {
+            return new VBox(5, lbl, field);
+        } else {
+            HBox labelContainer = new HBox(5, lbl, HoverableInfo.create(tooltipText));
+            return new VBox(5, labelContainer, field);
+        }
     }
 
     public static Node create(String label, Spinner<Integer> field) {
-        // TODO: Apply CSS
-        field.setEditable(true);
-        return new VBox(5, new Label(label), field);
+        return create(label, field, "");
     }
 
     public static Node create(String label, Spinner<Integer> field, String tooltipText) {
-        // TODO: Apply CSS
+        Label lbl = new Label(label);
+        lbl.getStyleClass().add("label-md");
         field.setEditable(true);
-        HBox labelContainer = new HBox(new Label(label), HoverableInfo.create(tooltipText));
-        return new VBox(5, labelContainer, field);
+        field.setMaxWidth(Double.MAX_VALUE);
+
+        if (tooltipText.isBlank()) {
+            return new VBox(5, lbl, field);
+        } else {
+            HBox labelContainer = new HBox(5, lbl, HoverableInfo.create(tooltipText));
+            return new VBox(5, labelContainer, field);
+        }
     }
 
     public static Node createPointsSection(List<Integer> points, List<Spinner<Integer>> pointFields, int min, int max, boolean isEdit) {
-        // TODO: Apply CSS
         VBox section = new VBox(5);
-        section.getChildren().add(new Label("Points Per Day"));
+        Label lbl = new Label("Points Per Day");
+        lbl.getStyleClass().add("label-md");
+
+        section.getChildren().add(lbl);
 
         HBox fields = new HBox(5);
 
@@ -64,9 +78,14 @@ public class FormFields {
             }
             
             field.setEditable(true);
-            field.setPrefWidth(65);
+            field.setPrefWidth(82);
 
-            VBox dayField = new VBox(5, new Label("Day" + (i + 1)), field);
+            Label day = new Label("Day " + (i + 1));
+            day.getStyleClass().add("label-sm");
+
+            VBox dayField = new VBox(5, day, field);
+            dayField.setAlignment(Pos.CENTER);
+
             pointFields.add(field);
             fields.getChildren().add(dayField);
         }
@@ -76,7 +95,6 @@ public class FormFields {
     }
 
     public static void showValidationFeedback(List<String> feedback, String title) {
-        // TODO: Apply CSS
         String message = String.join("\n", feedback);
         Alert alert = new Alert(AlertType.WARNING);
         alert.setHeaderText(title);

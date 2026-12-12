@@ -4,7 +4,10 @@ import com.github.st1cko.model.User;
 import com.github.st1cko.view.components.HomeHeader;
 import com.github.st1cko.view.components.SourcesContainer;
 
+import javafx.geometry.Insets;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 public class HomeView extends ScrollPane {
@@ -16,9 +19,12 @@ public class HomeView extends ScrollPane {
     }
 
     private void init() {
-        HomeHeader header = new HomeHeader(user);
+        HBox header = new HomeHeader(user);
+        StackPane wrapper = new StackPane(header);
+        StackPane.setMargin(header, new Insets(20, 20, 0, 20));
+
         SourcesContainer sources = new SourcesContainer(user);
-        VBox container = new VBox(header, sources);
+        VBox container = new VBox(wrapper, sources);
         
         setContent(container);
         setFitToWidth(true);

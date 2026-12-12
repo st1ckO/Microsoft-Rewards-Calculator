@@ -14,11 +14,11 @@ import javafx.util.Duration;
 public class HoverableInfo {
     private HoverableInfo() {}
 
-    public static Node create(String tooltipText) {
+    public static StackPane create(String tooltipText) {
         return create(tooltipText, 9); // Default radius of 9px (18px diameter)
     }
 
-    public static Node create(String tooltipText, double radius) {
+    public static StackPane create(String tooltipText, double radius) {
         // Create the circle background
         Circle circle = new Circle(radius);
         circle.setFill(Color.web("#e0e0e0"));
@@ -39,7 +39,7 @@ public class HoverableInfo {
 
         // 4. Configure and attach the Tooltip
         Tooltip tooltip = new Tooltip(tooltipText);
-        tooltip.setShowDelay(Duration.millis(150)); // Faster response on hover
+        tooltip.setShowDelay(Duration.millis(80)); // Faster response on hover
         tooltip.setWrapText(true);
         tooltip.setMaxWidth(250); // Prevents super-wide single-line tooltips
         

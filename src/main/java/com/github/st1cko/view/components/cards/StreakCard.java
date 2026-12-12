@@ -34,10 +34,12 @@ public class StreakCard extends VBox{
 
         // HBox storing each day container
         HBox cellsContainer = new HBox();
+        cellsContainer.setSpacing(5);
 
         for (int i = 0; i < 7; i++) {
             VBox cell = new VBox();
             cell.getStyleClass().add("streak-day-cell");
+            cell.setPrefSize(65, 30);
 
             final int index = i;
 
@@ -61,6 +63,10 @@ public class StreakCard extends VBox{
         });
 
         getChildren().addAll(header, cellsContainer);
+
+        // Layout
+        setSpacing(10);
+        setPrefSize(400, 80);
     }
 
     private int getTotalPoints() {

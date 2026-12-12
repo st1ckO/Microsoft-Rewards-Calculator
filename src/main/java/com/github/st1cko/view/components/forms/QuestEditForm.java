@@ -25,7 +25,6 @@ public class QuestEditForm implements Form {
     private final Spinner<Integer> daysNeededField;
 
     public QuestEditForm(Quest quest) {
-        // TODO: Apply CSS
         this.quest = quest;
 
         titleField.setText(quest.getTitle());

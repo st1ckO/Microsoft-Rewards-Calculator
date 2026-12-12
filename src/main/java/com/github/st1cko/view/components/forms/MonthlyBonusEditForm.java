@@ -22,7 +22,6 @@ public class MonthlyBonusEditForm implements Form {
     private final Spinner<Integer> pointsField;
 
     public MonthlyBonusEditForm(MonthlyBonus bonus) {
-        // TODO: Apply CSS
         this.bonus = bonus;
 
         titleField.setText(bonus.getTitle());

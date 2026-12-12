@@ -31,8 +31,12 @@ public class MonthlyBonusCard extends VBox {
 
         // Monthly Bonus Information
         Label resetInformation = new Label("Resets every 1st of the month");
-        resetInformation.getStyleClass().add("body-sm");
+        resetInformation.getStyleClass().add("body-md");
 
         getChildren().addAll(header, resetInformation);
+
+        // Layout
+        setSpacing(7);
+        setPrefSize(400, 30);
     }
 }

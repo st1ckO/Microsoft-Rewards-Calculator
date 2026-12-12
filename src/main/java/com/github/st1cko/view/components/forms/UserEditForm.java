@@ -24,7 +24,6 @@ public class UserEditForm implements Form {
     private final Spinner<Integer> stampCountField;
 
     public UserEditForm(User user) {
-        // TODO: Apply CSS
         this.user = user;
         
         currentPointsField = new Spinner<>(MIN_ZERO, CURRENT_MAX, user.getCurrentPoints());
