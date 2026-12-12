@@ -14,9 +14,6 @@ import com.github.st1cko.view.components.helpers.DeleteConfirmation;
 import com.github.st1cko.view.components.helpers.FormFields;
 
 import javafx.application.Platform;
-import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.stage.Stage;
 
 public class HistoryController {
     private final User user;

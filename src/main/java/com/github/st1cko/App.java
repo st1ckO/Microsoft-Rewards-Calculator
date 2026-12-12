@@ -3,6 +3,7 @@ package com.github.st1cko;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -58,6 +59,8 @@ public class App extends Application {
         HistoryController historyController = new HistoryController(user, historyView, historyRepository);
 
         // Layout
+        Image icon = new Image(getClass().getResourceAsStream("/com/github/st1cko/app-icon.png"));
+        stage.getIcons().add(icon);
         stage.setMinWidth(1430);
         stage.setMinHeight(600);
 

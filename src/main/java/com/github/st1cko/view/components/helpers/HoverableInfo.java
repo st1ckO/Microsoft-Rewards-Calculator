@@ -1,7 +1,6 @@
 package com.github.st1cko.view.components.helpers;
 
 import javafx.scene.Cursor;
-import javafx.scene.Node;
 import javafx.scene.control.Tooltip;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;

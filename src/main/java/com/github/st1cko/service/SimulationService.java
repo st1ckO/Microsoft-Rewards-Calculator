@@ -15,7 +15,6 @@ import com.github.st1cko.model.PointSource;
 import com.github.st1cko.model.Streak;
 import com.github.st1cko.model.TreeNode;
 import com.github.st1cko.model.User;
-import com.github.st1cko.repository.HistoryRepository;
 
 //! Assumes that all points and progress are done for the day so the calculation starts the next day
 public class SimulationService {

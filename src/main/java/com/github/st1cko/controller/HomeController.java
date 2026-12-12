@@ -22,8 +22,6 @@ import com.github.st1cko.view.components.forms.EditDialog;
 import com.github.st1cko.view.components.helpers.DeleteConfirmation;
 import com.github.st1cko.view.components.helpers.FormFields;
 
-import javafx.stage.Stage;
-
 public class HomeController {
     private final User user;
     private final HomeView view;
