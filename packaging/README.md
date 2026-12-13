@@ -24,6 +24,14 @@ app image without WiX, run `.\packaging\package.ps1 -Type app-image`; that
 produces a folder containing the launcher and bundled runtime, not a single-file
 installer.
 
-The MSI is a per-user installation with Start menu and desktop shortcuts.
+The MSI uses the standard interactive install wizard, including a confirmation
+and an install-location selection before installation. Its finish page offers
+to launch the app; the option is checked by default. The MSI installs per-user
+and creates Start menu and desktop shortcuts.
+
+The Windows installer customization is based on the JDK 25 `jpackage` WiX
+template and adds the finish-page launch option. Keep the application version
+in `pom.xml`; the script passes it to `jpackage` without changing it.
+
 Build a separate package on each target operating system; Windows packages
 contain Windows-specific JavaFX binaries.

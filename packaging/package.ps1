@@ -81,7 +81,9 @@ try {
 
     if ($Type -ne "app-image") {
         $jpackageArguments += @(
+            "--resource-dir", (Join-Path $PSScriptRoot "wix"),
             "--win-per-user-install",
+            "--win-dir-chooser",
             "--win-menu",
             "--win-menu-group", $applicationName,
             "--win-shortcut",

@@ -54,7 +54,7 @@ Maven downloads the JavaFX and other project dependencies during the build.
 
 To create an MSI, the build computer needs Windows x64, JDK 25 or newer, Maven,
 and WiX Toolset v3.14.1. Make sure `candle.exe` and `light.exe` are on `PATH`.
-WiX is only needed to build the installer;
+WiX is only needed to build the installer.
 
 From the repository root, run:
 
