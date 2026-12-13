@@ -8,12 +8,10 @@ release.properties
 dependency-reduced-pom.xml
 buildNumber.properties
 .mvn/timing.properties
-# Optional: ignore wrapper jar if teammates use their own Maven install
-# .mvn/wrapper/maven-wrapper.jar
-
 # Java compiled files & logs
 *.class
 *.jar
+!.mvn/wrapper/maven-wrapper.jar
 *.war
 *.ear
 *.log
@@ -28,4 +26,10 @@ Thumbs.db
 
 # Database
 *.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
 *.txt
