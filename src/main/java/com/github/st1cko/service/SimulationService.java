@@ -1,5 +1,6 @@
 package com.github.st1cko.service;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -55,10 +56,19 @@ public class SimulationService {
             boolean isMonthlyQuestDone = false;
             LocalDate nextMonth = QuestFrequency.MONTHLY.getNextReset(currentDate);
 
+            if (currentDate.getDayOfMonth() == 1) {
+                resetProgress(progress, QuestFrequency.MONTHLY);
+            }
+
             // Simulate each month
             while (accumulatedPoints < targetPoints && currentDate.isBefore(nextMonth)) {
                 LocalDate nextWeek = QuestFrequency.WEEKLY.getNextReset(currentDate);
                 boolean isWeeklyQuestDone = false;
+
+                // Reset weeklies progress every monday
+                if (currentDate.getDayOfWeek() == DayOfWeek.MONDAY) {
+                    resetProgress(progress, QuestFrequency.WEEKLY);
+                }
 
                 // Simulate each week
                 while (accumulatedPoints < targetPoints && currentDate.isBefore(nextWeek) && currentDate.isBefore(nextMonth)) {
@@ -133,14 +143,8 @@ public class SimulationService {
                     accumulatedPoints += day.getPoints();
                     currentDate = currentDate.plusDays(1);
                 }
-                // Reset weeklies progress
-                if (!currentDate.isBefore(nextWeek)) {
-                    resetProgress(progress, QuestFrequency.WEEKLY);
-                }
             }
-
             root.add(month);
-            resetProgress(progress, QuestFrequency.MONTHLY);
         }
 
         History history = new History(root, LocalDateTime.now(), user.getCurrentPoints(), targetPoints, root.getPoints(), currentDate.minusDays(1));
