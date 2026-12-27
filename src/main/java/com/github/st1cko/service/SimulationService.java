@@ -49,8 +49,6 @@ public class SimulationService {
         DateTimeFormatter monthFormatter = DateTimeFormatter.ofPattern("MMMM yyyy");
         DateTimeFormatter dayFormatter = DateTimeFormatter.ofPattern("MMMM dd, yyyy");
         boolean isOneTimeQuestDone = false;
-        boolean isNewMonth = false;
-        boolean isNewWeek = false;
 
         while (accumulatedPoints < targetPoints) {
             TreeNode month = new TreeNode(currentDate.format(monthFormatter), 0, new ArrayList<>());
@@ -107,12 +105,12 @@ public class SimulationService {
 
                     // One-Time Quest
                     if (!isOneTimeQuestDone) {
-                        isOneTimeQuestDone = simulateQuest(progress, quest, QuestFrequency.ONE_TIME, isNewWeek, isNewMonth);
+                        isOneTimeQuestDone = simulateQuest(progress, quest, QuestFrequency.ONE_TIME);
                     }
 
                     // Once Weekly Quest
                     if (!isWeeklyQuestDone) {
-                        isWeeklyQuestDone = simulateQuest(progress, quest, QuestFrequency.WEEKLY, isNewWeek, isNewMonth);
+                        isWeeklyQuestDone = simulateQuest(progress, quest, QuestFrequency.WEEKLY);
                     }
 
                     // Daily Weekly Quest
@@ -124,7 +122,7 @@ public class SimulationService {
                     
                     // Monthly Quest
                     if (!isMonthlyQuestDone) {
-                        isMonthlyQuestDone = simulateQuest(progress, quest, QuestFrequency.MONTHLY, isNewWeek, isNewMonth);
+                        isMonthlyQuestDone = simulateQuest(progress, quest, QuestFrequency.MONTHLY);
                     }
 
                     if (!quest.isEmpty()) {
@@ -137,13 +135,11 @@ public class SimulationService {
                 }
                 // Reset weeklies progress
                 if (!currentDate.isBefore(nextWeek)) {
-                    isNewWeek = true;
                     resetProgress(progress, QuestFrequency.WEEKLY);
                 }
             }
 
             root.add(month);
-            isNewMonth = true;
             resetProgress(progress, QuestFrequency.MONTHLY);
         }
 
@@ -151,22 +147,21 @@ public class SimulationService {
         return history;
     }
 
-    private boolean simulateQuest(Map<PointSource, Integer> progress, TreeNode quest, QuestFrequency frequency, boolean isNewWeek, boolean isNewMonth) {
+    private boolean simulateQuest(Map<PointSource, Integer> progress, TreeNode quest, QuestFrequency frequency) {
         boolean isQuestDone = true;
 
         for (Quest source : user.getQuests()) {
             if (source.getFrequency() == frequency && !source.isClaimedDaily()) {
-                // If quest is claimed on the first week/month then skip progressing it until new week/month
-                if ((frequency == QuestFrequency.WEEKLY && !isNewWeek ||
-                    frequency == QuestFrequency.MONTHLY && !isNewMonth) &&
-                    (source.getDaysClaimed() == source.getDaysNeededToComplete())) {
+                int daysNeeded = source.getDaysNeededToComplete();
+
+                if (progress.get(source) >= daysNeeded) {
                     continue;
                 }
 
                 int questProgress = progress.get(source) + 1;
                 progress.put(source, questProgress);
 
-                if (questProgress == source.getDaysNeededToComplete()) {
+                if (questProgress == daysNeeded) {
                     quest.add(new TreeNode(source.getTitle(), source.getPoints()));
                 } else {
                     isQuestDone = false;
